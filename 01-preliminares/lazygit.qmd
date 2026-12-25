@@ -1,0 +1,204 @@
+# Una nota sobre LazyGit
+
+Es una interfaz de usuario de terminal (o TUI) para Git que facilita su uso sin la necesidad de memorizar los comandos del propio Git.
+
+Permite ver y preparar archivos, hacer **commits**, explorar logs y diffs, gestionar ramas y remotos e incluso grafos de commits. Todo mediante el teclado, lo cual encaja muy bien con el flujo de Neovim.
+
+## Instalación
+
+Su instalación se realiza por medio de pacman:
+
+```bash
+sudo pacman -S lazygit
+```
+
+Solo requiere que la identidad se entregue por medio de los comandos habituales:
+
+## Configuración
+
+Es necesario darle las credenciales a Git:
+
+```bash
+git config --global user.name "Nombre"
+git config --global user.email "correo@email.com"
+ ```
+
+Si se desea evitar que en cada *push* se solicite el token, se puede configurar el tiempo que el sistema operativo la guarda en caché. Por ejemplo, se muestra como darle una hora de espera:
+
+```bash
+git config --global credential.helper 'cache --timeout 3600'
+```
+
+## Atajos de teclado
+
+> **Nota**: Los atajos por defecto varían según el panel activo. Si se presiona `?` dentro de LazyGit se puede ver la lista completa de atajos del panel actual [citation:1][citation:11].
+
+---
+
+### Navegación global
+
+| Tecla | Acción |
+|---|---|
+| `Tab` / `Shift+Tab` | Siguiente / anterior panel [citation:11][citation:14] |
+| `1`–`5` | Saltar directamente a un panel por número [citation:1][citation:11] |
+| `h` / `l` | Moverse entre paneles (izquierda / derecha) [citation:1] |
+| `j` / `k` | Moverse hacia abajo / arriba en listas [citation:1][citation:14] |
+| `Enter` | Entrar en el elemento seleccionado [citation:14] |
+| `Esc` | Volver atrás / cerrar panel [citation:14] |
+| `?` | Mostrar atajos del panel actual [citation:1][citation:11] |
+| `q` | Salir de LazyGit [citation:1][citation:11] |
+| `/` | Filtrar o buscar en el panel actual [citation:1][citation:11] |
+
+---
+
+### Panel de archivos (Files)
+
+| Tecla | Acción |
+|---|---|
+| `Space` | Preparar / despreparar archivo (stage / unstage) [citation:11][citation:14] |
+| `a` | Preparar / despreparar todos los archivos [citation:11][citation:14] |
+| `Enter` | Abrir vista de hunks para preparar líneas individuales [citation:11][citation:14] |
+| `d` | Descartar cambios del archivo [citation:11][citation:14] |
+| `e` | Abrir archivo en el editor externo [citation:11][citation:14] |
+| `c` | Hacer commit de los cambios preparados [citation:1][citation:11] |
+| `A` | Enmendar el último commit con los cambios preparados [citation:11][citation:14] |
+| `w` | Commit sin ejecutar hooks de pre-commit [citation:7][citation:11] |
+| `s` | Guardar cambios en stash [citation:11] |
+| `S` | Menú de opciones de stash [citation:11] |
+
+#### Preparar líneas individuales (hunk view)
+
+| Tecla | Acción |
+|---|---|
+| `Space` | Preparar / despreparar línea seleccionada [citation:4][citation:11] |
+| `v` | Selección visual de rango de líneas [citation:4][citation:11] |
+| `a` | Seleccionar / deseleccionar hunk completo [citation:4][citation:11] |
+| `E` | Editar hunk en editor externo [citation:8][citation:11] |
+
+---
+
+### Panel de ramas (Branches)
+
+| Tecla | Acción |
+|---|---|
+| `Space` | Hacer checkout de la rama seleccionada [citation:7][citation:11] |
+| `n` | Crear nueva rama [citation:7][citation:11] |
+| `d` | Opciones de eliminación (local o remota) [citation:7][citation:11] |
+| `r` | Rebase de la rama actual sobre la seleccionada [citation:7][citation:11] |
+| `M` | Fusionar rama seleccionada en la actual [citation:5][citation:11] |
+| `F` | Forzar checkout (descarta cambios locales) [citation:5][citation:11] |
+| `f` | Fast-forward desde upstream [citation:5][citation:11] |
+| `u` | Opciones de upstream (set, unset, reset) [citation:11] |
+| `p` | Pull (traer cambios del remoto) [citation:1][citation:11] |
+| `P` | Push (enviar cambios al remoto) [citation:1][citation:11] |
+
+---
+
+### Panel de commits (Commits)
+
+| Tecla | Acción |
+|---|---|
+| `s` | Squash: fusionar commit seleccionado con el anterior [citation:9][citation:11] |
+| `f` | Fixup: fusionar descartando el mensaje [citation:9][citation:11] |
+| `r` | Renombrar mensaje del commit [citation:11][citation:14] |
+| `d` | Eliminar commit (drop) [citation:8][citation:11] |
+| `e` | Editar commit (pausa el rebase aquí) [citation:2][citation:11] |
+| `i` | Iniciar rebase interactivo [citation:4][citation:11] |
+| `Ctrl+k` / `Ctrl+j` | Mover commit hacia arriba / abajo [citation:4][citation:11] |
+| `Shift+c` | Marcar commit para cherry-pick [citation:4][citation:11] |
+| `Shift+v` | Pegar commits marcados (cherry-pick) [citation:4][citation:11] |
+| `A` | Enmendar este commit con cambios preparados [citation:11] |
+| `b` | Opciones de bisect [citation:4][citation:11] |
+| `Ctrl+o` | Copiar hash abreviado del commit [citation:11] |
+| `y` | Copiar atributo del commit (hash, URL, diff, mensaje) [citation:2] |
+
+---
+
+### Panel de stash (Stash)
+
+| Tecla | Acción |
+|---|---|
+| `Space` | Aplicar stash (mantenerlo) [citation:11][citation:12] |
+| `g` | Pop: aplicar y eliminar stash [citation:11][citation:12] |
+| `d` | Eliminar stash [citation:11] |
+| `n` | Crear nueva rama desde el stash [citation:11][citation:12] |
+
+---
+
+### Panel de tags (Tags)
+
+| Tecla | Acción |
+|---|---|
+| `Space` | Checkout del tag como HEAD separado [citation:7] |
+| `n` | Crear nuevo tag desde el commit actual [citation:5][citation:7] |
+| `d` | Opciones de eliminación (local o remota) [citation:7] |
+| `P` | Push del tag seleccionado al remoto [citation:7] |
+
+---
+
+### Panel de remotos (Remotes)
+
+| Tecla | Acción |
+|---|---|
+| `d` | Eliminar remoto seleccionado [citation:7][citation:12] |
+| `e` | Editar nombre o URL del remoto [citation:12] |
+
+---
+
+### Operaciones de deshacer / rehacer
+
+| Tecla | Acción |
+|---|---|
+| `z` | Deshacer última acción (usa reflog) [citation:4][citation:11][citation:14] |
+| `Z` | Rehacer [citation:4][citation:11][citation:14] |
+
+> **Nota**: Deshacer usa el reflog de Git, por lo que solo aplica a commits y ramas. No puede deshacer cambios en el working tree, stash, ni operaciones ya pusheadas [citation:4][citation:14].
+
+---
+
+### Menús contextuales útiles
+
+| Tecla | Acción |
+|---|---|
+| `m` | Menú de opciones de merge / rebase (abortar, continuar, saltar) [citation:2][citation:10] |
+| `W` / `Ctrl+e` | Menú de opciones de diff (comparar dos refs, invertir dirección) [citation:2][citation:10] |
+| `@` | Opciones del log de comandos (mostrar/ocultar, enfocar) [citation:2][citation:10] |
+| `Ctrl+p` | Opciones de parche personalizado [citation:4][citation:10] |
+| `R` | Refrescar estado de Git (no ejecuta fetch) [citation:9][citation:10] |
+
+---
+
+### Atajos de comparación y diferencias
+
+| Tecla | Acción |
+|---|---|
+| `Shift+w` | Marcar commit/rama para comparar con otro [citation:4][citation:6] |
+| `Ctrl+w` | Alternar visualización de espacios en blanco en el diff [citation:2] |
+| `Ctrl+g` | Saltar a archivo dentro del diff [citation:2][citation:10] |
+
+---
+
+### Resumen rápido de los más usados
+
+| Atajo | Acción |
+|---|---|
+| `Space` | Stage / unstage archivo o línea |
+| `c` | Commit |
+| `P` | Push |
+| `p` | Pull |
+| `n` | Nueva rama |
+| `d` | Eliminar / descartar |
+| `s` | Squash (commits) |
+| `f` | Fixup (commits) |
+| `z` | Deshacer |
+| `?` | Ayuda del panel actual |
+| `q` | Salir |
+
+---
+
+### Referencias
+
+- Documentación oficial de LazyGit: https://github.com/jesseduffield/lazygit
+- Lista completa de atajos: https://github.com/jesseduffield/lazygit/blob/master/docs/keybindings/Keybindings_en.md
+- Configuración personalizada: https://github.com/jesseduffield/lazygit/blob/master/docs/Config.md
+

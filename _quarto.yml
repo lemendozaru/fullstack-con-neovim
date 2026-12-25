@@ -9,11 +9,14 @@ book:
   - part: "Preparación del entorno en Neovim"
     chapters:
       - 01-preliminares/preparando-entorno-html.qmd
+      - 01-preliminares/preparando-entorno-ts.qmd
+      - 01-preliminares/lazygit.qmd
   - part: "HTML"
     chapters:
       - 02-html/estructura.qmd
 
 
+lang: es
 
 format:
   html:
@@ -22,9 +25,7 @@ format:
       - brand
     toc: true
     number-sections: true
-
-  lang: es
-  code-overflow: wrap
+    code-overflow: wrap
 
 
 

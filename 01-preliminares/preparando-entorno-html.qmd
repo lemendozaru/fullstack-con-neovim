@@ -2,10 +2,58 @@
 
 Neovim (por medio de LazyVim) no cuenta con un *Extra* que instale los servidores de lenguaje para HTML o CSS. Ello obliga a instalarlos de manera manual, por medio de *Mason*. Para ello, se siguen los pasos que se muestran enseguida:
 
-1. Instalar los servidores con *Mason*:
+## Instalar *Node.js* y *npm*:
 
+
+```bash
+ sudo pacman -S nodejs npm
+```
+
+## Instalar los servidores con *Mason*:
 
 ```vim
 :MasonInstall html-lsp css-lsp 
+```
+
+## Añadir la configuración en '~/.config/nvim/lua/plugins/web.lua':
+
+
+```lua
+ return {
+  {
+    "neovim/nvim-lspconfig",
+    opts = {
+      servers = {
+        html = {
+          init_options = {
+            provideFormatter = false,
+            embeddedLanguages = { css = true, javascript = true },
+          },
+        },
+        cssls = {
+          init_options = {
+            provideFormatter = false,
+          },
+        },
+      },
+    },
+  },
+}
+```
+
+## Agregar de manera opcional la expansión de abreviaturas:
+
+
+```vim
+ MasonInstall emmet-language-server
  ```
 
+Y luego se añade a la configuración de servidores '~/.config/nvim/lua/plugins/lsp.lua':
+
+
+```lua
+ emmet_language_server = {
+  filetypes = { "html", "css", "scss", "javascript", "javascriptreact", "typescript", "typescriptreact" },
+},
+ ```
+El formateador de código se dejará para cuando se trabaje con Typescript.
