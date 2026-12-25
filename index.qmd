@@ -1,0 +1,7 @@
+# Presentación {.unnumbered}
+
+Lo plasmado aquí se corresponde con una serie de apuntes que he ido realizando sobre el aprendizaje de una ruta de Desarrollo Web Integral, lo conocido comúnmento como *Full-Stack*. 
+
+Comienza con la preparación del entorno de desarrollo, basado en Neovim con la capa LazyVim, por lo que se asume que ya se cuenta con ello. Todo lo adicional, como los servidores de lenguaje o la personalización para desarrollo web se aborda en el primer capítulo.
+
+Los apuntes sobre HTML, CSS y TS irán en su respectiva sección.

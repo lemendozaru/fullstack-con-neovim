@@ -1,0 +1,11 @@
+# Preparando Neovim para HTML
+
+Neovim (por medio de LazyVim) no cuenta con un *Extra* que instale los servidores de lenguaje para HTML o CSS. Ello obliga a instalarlos de manera manual, por medio de *Mason*. Para ello, se siguen los pasos que se muestran enseguida:
+
+1. Instalar los servidores con *Mason*:
+
+
+```vim
+:MasonInstall html-lsp css-lsp 
+ ```
+

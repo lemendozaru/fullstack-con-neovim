@@ -1,0 +1,30 @@
+project:
+  type: book
+
+book:
+  title: "Desarrollo Web Integral con Neovim"
+  author: "Luis Enrique Mendoza"
+  chapters:  
+  - index.qmd
+  - part: "Preparación del entorno en Neovim"
+    chapters:
+      - 01-preliminares/preparando-entorno-html.qmd
+  - part: "HTML"
+    chapters:
+      - 02-html/estructura.qmd
+
+
+
+format:
+  html:
+    theme:
+      - cosmo
+      - brand
+    toc: true
+    number-sections: true
+
+  lang: es
+  code-overflow: wrap
+
+
+
