@@ -1,0 +1,37 @@
+# HTML: ¡Hola, mundo!
+
+Escribir el primer archivo HTML implica, para tener orden, crear una carpeta en la ubicación deseada para el proyecto. De nombre llevará 'hola-mundo'.
+
+Dentro de la carpeta se crea un archivo que se llamará 'index.html'. Este archivo llevará escrito en su contenido
+
+
+```html
+Hola, Mundo.
+```
+
+Si le se le da doble clic, el archivo debería ser abierto con el navegador y solo se podrá observar la escueta frase que se escribió y nada más.
+
+## Elementos del título
+
+HTML es un lenguaje de marcado, no de programación. Su estructura es definida por etiquetas estandarizadas, cuyo contenido es el que se puede modificar para crear sitios web.
+
+Se comienza por el título. El conjunto de etiquetas que se utilizan para ello son aquellas `<hx>`, donde 'x' se corresponde con el orden de título. Es decir, `<h1>` es el título o encabezado 1, `<h2>` es el título 2, y así sucesivamente.
+
+Vuelva a 'index.html' y modifique el texto agregando lo siguiente al inicio:
+
+
+```html
+
+<h1>Este es un título</h1>
+
+<h2>Este es un subtítulo</h2>
+
+<h3>Este es un encabezado más pequeño</h3>
+```
+
+Será necesario que refresque el sitio con {{<kbd F5}} en su navegador.
+
+## Párrafos
+
+
+
