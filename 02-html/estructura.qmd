@@ -29,7 +29,7 @@ Vuelva a 'index.html' y modifique el texto agregando lo siguiente al inicio:
 <h3>Este es un encabezado más pequeño</h3>
 ```
 
-Será necesario que refresque el sitio con {{<kbd F5}} en su navegador.
+Será necesario que refresque el sitio con {{<kbd F5>}} en su navegador.
 
 ## Párrafos
 
@@ -220,3 +220,111 @@ Si se da el caso de requerir que el usuario seleccione más de una opción, pued
 ```
 
 ## Tablas
+
+Elementos útiles para representar datos en formato bidimensional. Se crean con la etiqueta `<table>` en combinación con las etiquetas `<tr>`, `<th>` y `<td>`, las cuales se corresponden con la definición de filas, cabeceras y datos, respectivamente.
+
+A continuación un ejemplo de tabla, conteniendo los elementos mencionados anteriormente:
+
+```html
+<table>
+  <tr>
+    <th>Lunes</th>
+    <th>Martes</th>
+    <th>Miércoles</th>
+  </tr>
+  <tr>
+    <td>1</td>
+    <td>22</td>
+    <td>33</td>
+  </tr>
+  <tr>
+    <td>1</td>
+    <td>22</td>
+    <td>33</td>
+  </tr>
+</table>
+```
+
+Note que los encabezados de columna son los elementos que van dentro de las etiquetas `<th>`.
+
+### Tablas con bordes
+
+Basta con agregar a la etiqueta `<table>` la palabra `border`:
+
+```html
+<table border>
+  <tr>
+    <th>Jueves</th>
+    <th>Viernes</th>
+    <th>Sábado</th>
+  </tr>
+  <tr>
+    <td>1</td>
+    <td>22</td>
+    <td>33</td>
+  </tr>
+  <tr>
+    <td>1</td>
+    <td>22</td>
+    <td>33</td>
+  </tr>
+</table>
+```
+
+## Estructura
+
+Los sitios web reales incluyen elementos que proveen estructura e información al navegador web acerca de la página web. Dichos elementos se definen enseguida:
+
+| Elemento | Descripción |
+|---|---|
+| `<!DOCTYPE html>` | Le dice al navegador que el código es html, va al principio. |
+| Raíz (`<html></html>`) | Elementos que incluyen toda la página web. |
+| Cabeza (`<head></head>`) | Incluye el título e icono que mostrará el navegador; metadatos y enlaces a archivos externos con recursos. |
+| Cuerpo (`<body></body>`) | Incluye los elementos que se muestran en pantalla mediante el navegador. |
+
+### Cabeza
+
+| Elemento | Descripción |
+|---|---|
+| Metadata (`<meta>`) | Da información al navegador usando atributos. Puede ser el conjunto de caracteres (`charset="UTF-8"`) y una descripción del sitio (`content="Esto es contenido`) |
+| Título de la página (`<title></title>`)| El texto mostrado en la pestaña del navegador. |
+| Icono de la página (`<link rel=”icon” href=”favicon.ico”>`) | Imagen pequeña mostrada en la pestaña del navegador. |
+
+A continuación un sitio "estructurado":
+
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Esto es el contenido.">
+  <link rel="icon" type="" href="firefox-logo.svg">
+  <title>Página tonota</title>
+</head>
+<body>
+<h1>Página tonota</h1> 
+<p>A continuación una imagen:</p>
+
+<img src="adio-tonotos.gif" title="Adiós"/>
+
+<p>Por cierto, esta línea se va a <br/> quebrar. </p>
+
+<h2>Cosas por hacer</h2>
+
+<ul>
+  <li>Dormir</li>
+  <li>Comer bien</li>
+  <li>Aprender HTML</li>
+</ul>
+
+<h2>Cómo dibujar un gato</h2>
+
+<ol>
+  <li>Tomar un papel</li>
+  <li>Tomar un lápiz</li>
+  <li>Dibujar el gato</li>
+</ol>
+</body>
+</html>
+```
