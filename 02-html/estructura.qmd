@@ -33,5 +33,190 @@ Será necesario que refresque el sitio con {{<kbd F5}} en su navegador.
 
 ## Párrafos
 
+Los párrafos en HTML están controlados también por etiquetas. Sin ellas, un texto se considera una sola línea, sin importar su tamaño.
+
+La etiqueta para definir un párrafo es 
 
 
+```html
+<p>Esto es un párrafo.</p>
+<p>Y esto es otro párrafo.</p>
+```
+
+## Enlaces
+
+Si se desea incluir enlaces o *links* funcionales, debe realizarse con la etiqueta `<a>`
+
+
+```html
+<a href="https://github.com" title="Control de versiones">enlace</a>
+```
+
+En este caso, la etiqueta contiene lo que se llama *atributos*, los cuales es importante notar que se colocan antes del corchete angular de cierre de la misma. En este caso, `href=` es la dirección a donde apunta el enlace y `title=` es el mensaje que aparece cuando se coloca el cursor sobre el enlace en sí, pero sin dar clic. Y lo que se desea que se lea en el enlace como tal se escribe dentro de las etiquetas `<a>` y `</a>`.
+
+## Imágenes
+
+Se sigue la misma lógica que con los enlaces, aunque la etiqueta es distinta. A continuación un ejemplo de carga de imagen:
+
+
+```html
+<img src="adio-tonotos.gif"/>
+```
+
+## Salto de línea
+
+Parecido a los párrafos, aunque en realidad es para quebrar la línea de texto, pero sin crear un párrafo nuevo. Es la etiqueta `<br/>`. Por ejemplo, 
+
+
+```html
+<p>Por cierto, esta línea se va a <br/> quebrar. </p>
+```
+
+## Listas
+
+### Listas sin orden
+
+Parecidas a una lista de compras, el orden en el que aparecen los elementos no es relevante. Usualmente contienen viñetas o *bullets* precediendo cada objeto de las mismas.
+
+Se utilizan dos etiquetas para una lista sin orden: una para indicar que lo que viene es una lista y otra para identificar los elementos que la conforman.
+
+
+```html
+<ul>
+  <li>Dormir</li>
+  <li>Comer bien</li>
+  <li>Aprender HTML</li>
+</ul>
+```
+
+### Listas ordenadas
+
+En este caso sí es relevante el orden de los elementos. La lógica es la misma, dos etiquetas para identificar tanto la lista como sus elementos:
+
+
+```html
+<ol>
+  <li>Tomar un papel</li>
+  <li>Tomar un lápiz</li>
+  <li>Dibujar el gato</li>
+</ol>
+```
+
+## Formularios
+
+Se abordará el uso de elementos que permitan la comunicación con el sitio web, desde la entrada de datos, la barra de búsqueda o la recolección de datos para enviarlos a un sistema de respaldo.
+
+### Formulario básico
+
+Se crea un formulario agregando las etiquetas `<form>` para apertura y clausura. Si se desea incluir una caja de texto se usa la etiqueta `<input>`, cuyo atributo `type=` le permite saber qué esperar. A continuación se muestra cómo incluir cajas de texto que esperan texto y un número, respectivamente, y un botón para enviarlos:
+
+
+```html
+<form>
+  Nombre: <input type="text" name="" value="">
+  Edad: <input type="number">
+  <input type="submit" name="" value="Guardar">
+</form>
+```
+
+### Agrupar formas
+
+Algo que se nota en el formulario anterior es que todos sus elementos están en una sola línea. Para ello, se usa la etiqueta `<div>`:
+
+
+```html
+<form>
+  <div>
+  Nombre: <input type="text" name="" value="">
+  </div>
+  <div>
+    Edad: <input type="number" name="" value="">
+  </div>
+  <div>
+    <input type="submit" name="" value="Guardar">
+ </div>
+</form>
+```
+
+### Más campos de formulario
+
+#### *Checkbox*
+
+Se utilizan para confirmar si algo es cierto o no. Lo ideal es incluirlo dentro de un `<div>` para que aparezca en otra línea:
+
+```html
+  <div>
+    <input type="checkbox" name="" value=""/> ¿Está inscrito?
+  </div>
+```
+
+#### Área de texto
+
+Es una entrada que admite múltiples líneas de texto. A continuación cómo se agrega:
+
+```html
+  <div>
+    <textarea rows="" cols=""></textarea>
+  </div>
+```
+
+Al momento de refrescar el sitio se puede observar que el área de texto permite que el usuario la redimensione.
+
+#### Atributos requeridos
+
+Se puede indicar que un atributo es necesario que se llene. Por ejemplo, que sea obligatorio que el usuario indique su nombre y edad. Se consigue agregando el texo 'required' en los campos deseados.
+
+Por otro lado, se puede dejar el *checkbox* verificado por defecto. Enseguida se muestra el código completo:
+
+```html
+<form>
+  <div>
+    Nombre: <input type="text" name="" value="" required />
+  </div>
+  <div>
+    Edad: <input type="number" name="" value="" required />
+  </div>
+  <div>
+    <input type="submit" name="" value="Guardar"/>
+  </div>
+  <div>
+    <input type="checkbox" name="" value="" checked /> ¿Está inscrito?
+  </div>
+  Comentarios:
+  <div>
+    <textarea rows="" cols=""></textarea>
+  </div>
+</form>
+```
+
+#### Elemento *Select*
+
+Permite incluir un menú de opciones. Por ejemplo, para elegir un color (pero dejando al rojo como predeterminado):
+
+```html
+  
+  <div>
+    Color:
+    <select>
+      <option selected>Rojo</option>
+      <option>Azul</option>
+      <option>Verde</option>
+    </select>
+  </div>
+```
+
+Si se da el caso de requerir que el usuario seleccione más de una opción, puede realizarse como sigue:
+
+```html
+  <div>
+    Países:
+    <select multiple>
+      <option selected>México</option>
+      <option>Colombia</option>
+      <option>Brasil</option>
+      <option>Cuba</option>
+    </select>
+  </div>
+```
+
+## Tablas
