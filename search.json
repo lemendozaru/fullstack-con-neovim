@@ -1,0 +1,199 @@
+[
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Desarrollo Web Integral con Neovim",
+    "section": "",
+    "text": "Presentación\nLo plasmado aquí se corresponde con una serie de apuntes que he ido realizando sobre el aprendizaje de una ruta de Desarrollo Web Integral, lo conocido comúnmento como Full-Stack.\nComienza con la preparación del entorno de desarrollo, basado en Neovim con la capa LazyVim, por lo que se asume que ya se cuenta con ello. Todo lo adicional, como los servidores de lenguaje o la personalización para desarrollo web se aborda en el primer capítulo.\nLos apuntes sobre HTML, CSS y TS irán en su respectiva sección.",
+    "crumbs": [
+      "Presentación"
+    ]
+  },
+  {
+    "objectID": "01-preliminares/preparando-entorno-html.html",
+    "href": "01-preliminares/preparando-entorno-html.html",
+    "title": "1  Preparando Neovim para HTML",
+    "section": "",
+    "text": "1.1 Instalar Node.js y npm:\nNeovim (por medio de LazyVim) no cuenta con un Extra que instale los servidores de lenguaje para HTML o CSS. Ello obliga a instalarlos de manera manual, por medio de Mason. Para ello, se siguen los pasos que se muestran enseguida:",
+    "crumbs": [
+      "Preparación del entorno en Neovim",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Preparando Neovim para HTML</span>"
+    ]
+  },
+  {
+    "objectID": "01-preliminares/preparando-entorno-html.html#instalar-node.js-y-npm",
+    "href": "01-preliminares/preparando-entorno-html.html#instalar-node.js-y-npm",
+    "title": "1  Preparando Neovim para HTML",
+    "section": "",
+    "text": "sudo pacman -S nodejs npm",
+    "crumbs": [
+      "Preparación del entorno en Neovim",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Preparando Neovim para HTML</span>"
+    ]
+  },
+  {
+    "objectID": "01-preliminares/preparando-entorno-html.html#instalar-los-servidores-con-mason",
+    "href": "01-preliminares/preparando-entorno-html.html#instalar-los-servidores-con-mason",
+    "title": "1  Preparando Neovim para HTML",
+    "section": "1.2 Instalar los servidores con Mason:",
+    "text": "1.2 Instalar los servidores con Mason:\n:MasonInstall html-lsp css-lsp",
+    "crumbs": [
+      "Preparación del entorno en Neovim",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Preparando Neovim para HTML</span>"
+    ]
+  },
+  {
+    "objectID": "01-preliminares/preparando-entorno-html.html#añadir-la-configuración-en-.confignvimluapluginsweb.lua",
+    "href": "01-preliminares/preparando-entorno-html.html#añadir-la-configuración-en-.confignvimluapluginsweb.lua",
+    "title": "1  Preparando Neovim para HTML",
+    "section": "1.3 Añadir la configuración en ‘~/.config/nvim/lua/plugins/web.lua’:",
+    "text": "1.3 Añadir la configuración en ‘~/.config/nvim/lua/plugins/web.lua’:\n return {\n  {\n    \"neovim/nvim-lspconfig\",\n    opts = {\n      servers = {\n        html = {\n          init_options = {\n            provideFormatter = false,\n            embeddedLanguages = { css = true, javascript = true },\n          },\n        },\n        cssls = {\n          init_options = {\n            provideFormatter = false,\n          },\n        },\n      },\n    },\n  },\n}",
+    "crumbs": [
+      "Preparación del entorno en Neovim",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Preparando Neovim para HTML</span>"
+    ]
+  },
+  {
+    "objectID": "01-preliminares/preparando-entorno-html.html#agregar-de-manera-opcional-la-expansión-de-abreviaturas",
+    "href": "01-preliminares/preparando-entorno-html.html#agregar-de-manera-opcional-la-expansión-de-abreviaturas",
+    "title": "1  Preparando Neovim para HTML",
+    "section": "1.4 Agregar de manera opcional la expansión de abreviaturas:",
+    "text": "1.4 Agregar de manera opcional la expansión de abreviaturas:\n MasonInstall emmet-language-server\nY luego se añade a la configuración de servidores ‘~/.config/nvim/lua/plugins/lsp.lua’:\n emmet_language_server = {\n  filetypes = { \"html\", \"css\", \"scss\", \"javascript\", \"javascriptreact\", \"typescript\", \"typescriptreact\" },\n},\nEl formateador de código se dejará para cuando se trabaje con Typescript.",
+    "crumbs": [
+      "Preparación del entorno en Neovim",
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Preparando Neovim para HTML</span>"
+    ]
+  },
+  {
+    "objectID": "01-preliminares/preparando-entorno-ts.html",
+    "href": "01-preliminares/preparando-entorno-ts.html",
+    "title": "2  Preparando el entorno para Typescript",
+    "section": "",
+    "text": "2.1 Ejecutar en Neovim:\nLazyVim ya cuenta con el Extra de Typescript, por lo que solo hay que instalarlo y realizar su respectiva configuración. A continuación los pasos:\nBuscar lang.Typescript y presionar xx para habilitarlo. Esto se ocupa de algunos ajustes básicos de manera automática en cuanto a formateador, linting y servidor de lenguaje.",
+    "crumbs": [
+      "Preparación del entorno en Neovim",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Preparando el entorno para Typescript</span>"
+    ]
+  },
+  {
+    "objectID": "01-preliminares/preparando-entorno-ts.html#ejecutar-en-neovim",
+    "href": "01-preliminares/preparando-entorno-ts.html#ejecutar-en-neovim",
+    "title": "2  Preparando el entorno para Typescript",
+    "section": "",
+    "text": ":LazyExtras",
+    "crumbs": [
+      "Preparación del entorno en Neovim",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Preparando el entorno para Typescript</span>"
+    ]
+  },
+  {
+    "objectID": "01-preliminares/preparando-entorno-ts.html#instalar-servidores-adicionales-con-mason",
+    "href": "01-preliminares/preparando-entorno-ts.html#instalar-servidores-adicionales-con-mason",
+    "title": "2  Preparando el entorno para Typescript",
+    "section": "2.2 Instalar servidores adicionales con Mason:",
+    "text": "2.2 Instalar servidores adicionales con Mason:\n:MasonInstall tailwindcss-language-server json-lsp js-debug-adapter\nEsto se ocupa del autocompletado para Tailwind, la validación de los json y el debugger para Typescript.",
+    "crumbs": [
+      "Preparación del entorno en Neovim",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Preparando el entorno para Typescript</span>"
+    ]
+  },
+  {
+    "objectID": "01-preliminares/preparando-entorno-ts.html#configurar-todo",
+    "href": "01-preliminares/preparando-entorno-ts.html#configurar-todo",
+    "title": "2  Preparando el entorno para Typescript",
+    "section": "2.3 Configurar todo",
+    "text": "2.3 Configurar todo\nEn el archivo ‘~/.config/nvim/lua/plugins/web.lua’ se agrega:\n        vtsls = {\n          settings = {\n            typescript = {\n              inlayHints = {\n                functionLikeReturnTypes = { enabled = true },\n                parameterNames = { enabled = \"literals\" },\n                parameterTypes = { enabled = true },\n                propertyDeclarationTypes = { enabled = true },\n                variableTypes = { enabled = false },\n              },\n              updateImportsOnFileMove = { enabled = \"always\" },\n            },\n            vtsls = {\n              autoUseWorkspaceTsdk = true,\n              experimental = {\n                completion = { enableServerSideFuzzyMatch = true },\n              },\n            },\n          },\n        },\n        tailwindcss = {\n          filetypes = {\n            \"html\",\n            \"css\",\n            \"javascript\",\n            \"javascriptreact\",\n            \"typescript\",\n            \"typescriptreact\",\n            \"vue\",\n            \"svelte\",\n          },\n          settings = {\n            tailwindcss = {\n              emmetCompletions = true,\n            },\n          },\n        },\n        jsonls = {\n          settings = {\n            json = {\n              schemas = {\n                {\n                  fileMatch = { \"manifest.json\", \"manifest.webmanifest\" },\n                  url = \"https://json.schemastore.org/web-manifest-combined.json\",\n                },\n              },\n            },\n          },\n        }",
+    "crumbs": [
+      "Preparación del entorno en Neovim",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Preparando el entorno para Typescript</span>"
+    ]
+  },
+  {
+    "objectID": "01-preliminares/preparando-entorno-ts.html#atajos-de-teclado",
+    "href": "01-preliminares/preparando-entorno-ts.html#atajos-de-teclado",
+    "title": "2  Preparando el entorno para Typescript",
+    "section": "2.4 Atajos de teclado",
+    "text": "2.4 Atajos de teclado\nAquí se recopilan los atajos de teclado más útiles para el desarrollo web full-stack (TypeScript, React, Next.js, HTML, CSS, Tailwind) en Neovim con LazyVim.\n\nNota: &lt;leader&gt; es la tecla espacio por defecto en LazyVim. &lt;localleader&gt; es \\ (barra invertida).\n\n\n\n2.4.1 Navegación LSP (TypeScript, HTML, CSS, Tailwind)\n\n\n\nAtajo\nAcción\nModo\n\n\n\n\ngd\nIr a definición\nNormal\n\n\ngD\nIr a declaración\nNormal\n\n\ngr\nIr a referencias\nNormal\n\n\ngI\nIr a implementación\nNormal\n\n\ngy\nIr a definición de tipo\nNormal\n\n\nK\nHover (documentación)\nNormal\n\n\ngK\nAyuda de firma (signature help)\nNormal\n\n\n&lt;c-k&gt;\nAyuda de firma\nInsertar\n\n\n]]\nSiguiente referencia\nNormal\n\n\n[[\nReferencia anterior\nNormal\n\n\n&lt;a-n&gt;\nSiguiente referencia\nNormal\n\n\n&lt;a-p&gt;\nReferencia anterior\nNormal\n\n\n&lt;leader&gt;ss\nSímbolos del documento (LSP)\nNormal\n\n\n&lt;leader&gt;sS\nSímbolos del workspace (LSP)\nNormal\n\n\ngai\nLlamadas entrantes (call hierarchy)\nNormal\n\n\ngao\nLlamadas salientes (call hierarchy)\nNormal\n\n\n\n\n\n\n2.4.2 Acciones de código y refactorización\n\n\n\n\n\n\n\n\nAtajo\nAcción\nModo\n\n\n\n\n&lt;leader&gt;ca\nCode actions (fix imports, refactors)\nNormal / Visual\n\n\n&lt;leader&gt;cA\nSource actions\nNormal\n\n\n&lt;leader&gt;cr\nRenombrar símbolo\nNormal\n\n\n&lt;leader&gt;cR\nRenombrar archivo\nNormal\n\n\n&lt;leader&gt;co\nOrganizar imports\nNormal\n\n\n&lt;leader&gt;cc\nEjecutar codelens\nNormal / Visual\n\n\n&lt;leader&gt;cC\nRefrescar y mostrar codelens\nNormal\n\n\n\n\n\n\n2.4.3 Formateo y linting\n\n\n\nAtajo\nAcción\nModo\n\n\n\n\n&lt;leader&gt;cf\nFormatear (Prettier)\nNormal / Visual\n\n\n&lt;leader&gt;cd\nVer diagnósticos (ESLint)\nNormal\n\n\n[d\nDiagnóstico anterior\nNormal\n\n\n]d\nSiguiente diagnóstico\nNormal\n\n\n&lt;leader&gt;cd\nMostrar diagnósticos en ventana flotante\nNormal\n\n\n\n\n\n\n2.4.4 Diagnósticos y errores\n\n\n\nAtajo\nAcción\nModo\n\n\n\n\n&lt;leader&gt;cd\nMostrar diagnósticos\nNormal\n\n\n&lt;leader&gt;xx\nDiagnósticos en Trouble (si está instalado)\nNormal\n\n\n[d\nIr al diagnóstico anterior\nNormal\n\n\n]d\nIr al siguiente diagnóstico\nNormal\n\n\n\n\n\n\n2.4.5 Archivos y búsqueda (Telescope)\n\n\n\nAtajo\nAcción\nModo\n\n\n\n\n&lt;leader&gt;&lt;space&gt;\nBuscar archivos\nNormal\n\n\n&lt;leader&gt;ff\nBuscar archivos\nNormal\n\n\n&lt;leader&gt;fg\nBuscar texto (grep)\nNormal\n\n\n&lt;leader&gt;fb\nBuscar buffers abiertos\nNormal\n\n\n&lt;leader&gt;fr\nArchivos recientes\nNormal\n\n\n&lt;leader&gt;fc\nBuscar en la configuración\nNormal\n\n\n&lt;leader&gt;fp\nBuscar proyectos\nNormal\n\n\n&lt;leader&gt;/\nBuscar en el buffer actual\nNormal\n\n\n&lt;leader&gt;sn\nBuscar en notificaciones\nNormal\n\n\n\n\n\n\n2.4.6 Edición y navegación de código\n\n\n\nAtajo\nAcción\nModo\n\n\n\n\ngcc\nComentar/descomentar línea\nNormal\n\n\ngc\nComentar/descomentar selección\nVisual\n\n\ngco\nAñadir comentario al final de la línea\nNormal\n\n\ngcO\nAñadir comentario al inicio de la línea\nNormal\n\n\ngcap\nComentar párrafo\nNormal\n\n\nsa\nAñadir texto alrededor (mini.surround)\nNormal\n\n\nsd\nEliminar texto alrededor\nNormal\n\n\nsr\nReemplazar texto alrededor\nNormal\n\n\n%\nIr al par correspondiente\nNormal\n\n\n*\nBuscar palabra bajo el cursor\nNormal\n\n\n#\nBuscar palabra bajo el cursor hacia atrás\nNormal\n\n\n\n\n\n\n2.4.7 Movimiento y navegación\n\n\n\nAtajo\nAcción\nModo\n\n\n\n\ngg\nIr al inicio del archivo\nNormal\n\n\nG\nIr al final del archivo\nNormal\n\n\n{\nPárrafo anterior\nNormal\n\n\n}\nSiguiente párrafo\nNormal\n\n\n%\nIr al par correspondiente\nNormal\n\n\nH\nInicio de la línea visible\nNormal\n\n\nM\nCentro de la línea visible\nNormal\n\n\nL\nFinal de la línea visible\nNormal\n\n\nzz\nCentrar cursor en la pantalla\nNormal\n\n\nzt\nCursor en la parte superior\nNormal\n\n\nzb\nCursor en la parte inferior\nNormal\n\n\n\n\n\n\n2.4.8 Ventanas y splits\n\n\n\nAtajo\nAcción\nModo\n\n\n\n\n&lt;c-w&gt;s\nSplit horizontal\nNormal\n\n\n&lt;c-w&gt;v\nSplit vertical\nNormal\n\n\n&lt;c-w&gt;h\nIr al split izquierdo\nNormal\n\n\n&lt;c-w&gt;j\nIr al split inferior\nNormal\n\n\n&lt;c-w&gt;k\nIr al split superior\nNormal\n\n\n&lt;c-w&gt;l\nIr al split derecho\nNormal\n\n\n&lt;c-w&gt;q\nCerrar split\nNormal\n\n\n&lt;c-w&gt;o\nCerrar todos los splits excepto el actual\nNormal\n\n\n&lt;c-w&gt;=\nIgualar tamaños de splits\nNormal\n\n\n\n\n\n\n2.4.9 Terminal integrada\n\n\n\nAtajo\nAcción\nModo\n\n\n\n\n&lt;leader&gt;ft\nAbrir terminal flotante\nNormal\n\n\n&lt;leader&gt;fT\nAbrir terminal en split\nNormal\n\n\n&lt;c-/&gt;\nAlternar terminal\nNormal\n\n\n&lt;c-_&gt;\nAlternar terminal\nNormal\n\n\n:terminal\nAbrir terminal en buffer\nComando\n\n\n\n\n\n\n2.4.10 Git (LazyVim)\n\n\n\nAtajo\nAcción\nModo\n\n\n\n\n&lt;leader&gt;gg\nAbrir LazyGit\nNormal\n\n\n&lt;leader&gt;gf\nVer archivo en Git\nNormal\n\n\n&lt;leader&gt;gl\nVer log de Git\nNormal\n\n\n&lt;leader&gt;gs\nVer estado de Git\nNormal\n\n\n&lt;leader&gt;gb\nVer blame\nNormal\n\n\n&lt;leader&gt;gd\nVer diff\nNormal\n\n\n]c\nSiguiente cambio (hunk)\nNormal\n\n\n[c\nCambio anterior (hunk)\nNormal\n\n\n&lt;leader&gt;ghs\nStage hunk\nNormal\n\n\n&lt;leader&gt;ghr\nReset hunk\nNormal\n\n\n&lt;leader&gt;ghp\nPreview hunk\nNormal\n\n\n\n\n\n\n2.4.11 Atajos específicos de Quarto / Markdown\n\n\n\nAtajo\nAcción\nModo\n\n\n\n\n&lt;localleader&gt;rc\nEjecutar celda actual\nNormal\n\n\n&lt;localleader&gt;ra\nEjecutar celdas superiores\nNormal\n\n\n&lt;localleader&gt;rA\nEjecutar todas las celdas\nNormal\n\n\n&lt;localleader&gt;rl\nEjecutar línea actual\nNormal\n\n\n&lt;localleader&gt;qp\nVista previa de Quarto\nNormal\n\n\n&lt;localleader&gt;mi\nInicializar kernel (Molten)\nNormal\n\n\n&lt;localleader&gt;rr\nReevaluar celda\nNormal\n\n\n&lt;localleader&gt;rd\nEliminar salida de celda\nNormal\n\n\n&lt;localleader&gt;oh\nOcultar salida\nNormal\n\n\n[c\nBloque de código anterior\nNormal\n\n\n]c\nSiguiente bloque de código\nNormal\n\n\n\n\n\n\n2.4.12 Atajos de RStudio (modo inserción)\n\n\n\nAtajo\nAcción\nModo\n\n\n\n\n&lt;a--&gt;\nInsertar &lt;-\nInsertar\n\n\n&lt;a-+&gt;\nInsertar |&gt;\nInsertar\n\n\n\n\n\n\n2.4.13 Atajos de buffer\n\n\n\nAtajo\nAcción\nModo\n\n\n\n\n&lt;leader&gt;,\nBuscar buffers\nNormal\n\n\n&lt;leader&gt;bb\nCambiar al otro buffer\nNormal\n\n\n&lt;leader&gt;bd\nCerrar buffer\nNormal\n\n\n&lt;leader&gt;bD\nCerrar buffer y ventana\nNormal\n\n\n&lt;leader&gt;bo\nCerrar otros buffers\nNormal\n\n\n&lt;leader&gt;bp\nFijar buffer\nNormal\n\n\n&lt;leader&gt;br\nCerrar buffers a la derecha\nNormal\n\n\n&lt;leader&gt;bl\nCerrar buffers a la izquierda\nNormal\n\n\n&lt;S-h&gt;\nBuffer anterior\nNormal\n\n\n&lt;S-l&gt;\nSiguiente buffer\nNormal\n\n\n\n\n\n\n2.4.14 Atajos de LazyVim (gestión de plugins)\n\n\n\nAtajo\nAcción\nModo\n\n\n\n\n&lt;leader&gt;l\nAbrir Lazy\nNormal\n\n\n&lt;leader&gt;L\nAbrir LazyExtras\nNormal\n\n\n:Lazy\nAbrir Lazy\nComando\n\n\n:LazyExtras\nAbrir LazyExtras\nComando\n\n\n:Mason\nAbrir Mason\nComando\n\n\n:Lazy sync\nSincronizar plugins\nComando\n\n\n:Lazy update\nActualizar plugins\nComando\n\n\n:Lazy clean\nLimpiar plugins no usados\nComando\n\n\n\n\n\n\n2.4.15 Atajos de búsqueda y reemplazo\n\n\n\nAtajo\nAcción\nModo\n\n\n\n\n/\nBuscar hacia adelante\nNormal\n\n\n?\nBuscar hacia atrás\nNormal\n\n\nn\nSiguiente coincidencia\nNormal\n\n\nN\nCoincidencia anterior\nNormal\n\n\n:%s/viejo/nuevo/g\nReemplazar en todo el archivo\nComando\n\n\n:s/viejo/nuevo/g\nReemplazar en la línea actual\nComando\n\n\n:s/viejo/nuevo/gc\nReemplazar con confirmación\nComando\n\n\n\n\n\n\n2.4.16 Atajos de edición rápida\n\n\n\nAtajo\nAcción\nModo\n\n\n\n\nciw\nCambiar palabra interior\nNormal\n\n\nci\"\nCambiar contenido entre comillas\nNormal\n\n\nci'\nCambiar contenido entre comillas simples\nNormal\n\n\nci(\nCambiar contenido entre paréntesis\nNormal\n\n\nci{\nCambiar contenido entre llaves\nNormal\n\n\nci[\nCambiar contenido entre corchetes\nNormal\n\n\ncit\nCambiar contenido de etiqueta HTML\nNormal\n\n\ndiw\nEliminar palabra interior\nNormal\n\n\ndi\"\nEliminar contenido entre comillas\nNormal\n\n\ndit\nEliminar contenido de etiqueta HTML\nNormal\n\n\nyiw\nCopiar palabra interior\nNormal\n\n\nviw\nSeleccionar palabra interior\nNormal\n\n\nvit\nSeleccionar contenido de etiqueta HTML\nNormal\n\n\n\n\n\n\n2.4.17 Atajos de plegado (folding)\n\n\n\nAtajo\nAcción\nModo\n\n\n\n\nza\nAlternar plegado\nNormal\n\n\nzo\nAbrir plegado\nNormal\n\n\nzc\nCerrar plegado\nNormal\n\n\nzR\nAbrir todos los plegados\nNormal\n\n\nzM\nCerrar todos los plegados\nNormal\n\n\nzj\nIr al siguiente plegado\nNormal\n\n\nzk\nIr al plegado anterior\nNormal\n\n\n\n\n\n\n2.4.18 Atajos de Noice (mensajes y notificaciones)\n\n\n\nAtajo\nAcción\nModo\n\n\n\n\n:Noice\nVer historial de mensajes\nComando\n\n\n:Noice errors\nVer solo errores\nComando\n\n\n:Noice last\nVer último mensaje\nComando\n\n\n:Noice dismiss\nDescartar notificaciones\nComando\n\n\n&lt;leader&gt;sn\nBuscar en notificaciones\nNormal\n\n\n\n\n\n\n2.4.19 Atajos de Trouble (diagnósticos)\n\n\n\nAtajo\nAcción\nModo\n\n\n\n\n&lt;leader&gt;xx\nAbrir Trouble\nNormal\n\n\n&lt;leader&gt;xX\nTrouble: solo buffer actual\nNormal\n\n\n&lt;leader&gt;cs\nTrouble: símbolos\nNormal\n\n\n&lt;leader&gt;cl\nTrouble: LSP\nNormal\n\n\n&lt;leader&gt;xL\nTrouble: location list\nNormal\n\n\n&lt;leader&gt;xQ\nTrouble: quickfix list\nNormal\n\n\n\n\n\n\n2.4.20 Atajos de pruebas (neotest, si está instalado)\n\n\n\nAtajo\nAcción\nModo\n\n\n\n\n&lt;leader&gt;tt\nEjecutar test más cercano\nNormal\n\n\n&lt;leader&gt;tT\nEjecutar todos los tests\nNormal\n\n\n&lt;leader&gt;tr\nEjecutar test en archivo\nNormal\n\n\n&lt;leader&gt;td\nDebug test más cercano\nNormal\n\n\n&lt;leader&gt;to\nMostrar salida del test\nNormal\n\n\n&lt;leader&gt;tS\nDetener test\nNormal\n\n\n\n\n\n\n2.4.21 Resumen rápido de los más usados\n\n\n\nAtajo\nAcción\n\n\n\n\ngd\nIr a definición\n\n\ngr\nIr a referencias\n\n\nK\nDocumentación hover\n\n\n&lt;leader&gt;ca\nCode actions\n\n\n&lt;leader&gt;cr\nRenombrar\n\n\n&lt;leader&gt;cf\nFormatear\n\n\n&lt;leader&gt;cd\nDiagnósticos\n\n\n&lt;leader&gt;&lt;space&gt;\nBuscar archivos\n\n\n&lt;leader&gt;fg\nBuscar texto\n\n\n&lt;leader&gt;gg\nLazyGit\n\n\n&lt;leader&gt;ft\nTerminal flotante\n\n\n&lt;c-w&gt;v\nSplit vertical\n\n\n&lt;c-w&gt;s\nSplit horizontal",
+    "crumbs": [
+      "Preparación del entorno en Neovim",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Preparando el entorno para Typescript</span>"
+    ]
+  },
+  {
+    "objectID": "01-preliminares/preparando-entorno-ts.html#referencias",
+    "href": "01-preliminares/preparando-entorno-ts.html#referencias",
+    "title": "2  Preparando el entorno para Typescript",
+    "section": "2.5 Referencias",
+    "text": "2.5 Referencias\n\nDocumentación de LazyVim: https://www.lazyvim.org/\nDocumentación de nvim-lspconfig: https://github.com/neovim/nvim-lspconfig\nDocumentación de Telescope: https://github.com/nvim-telescope/telescope.nvim\nDocumentación de Noice: https://github.com/folke/noice.nvim\nDocumentación de Trouble: https://github.com/folke/trouble.nvim",
+    "crumbs": [
+      "Preparación del entorno en Neovim",
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Preparando el entorno para Typescript</span>"
+    ]
+  },
+  {
+    "objectID": "01-preliminares/lazygit.html",
+    "href": "01-preliminares/lazygit.html",
+    "title": "3  Una nota sobre LazyGit",
+    "section": "",
+    "text": "3.1 Instalación\nEs una interfaz de usuario de terminal (o TUI) para Git que facilita su uso sin la necesidad de memorizar los comandos del propio Git.\nPermite ver y preparar archivos, hacer commits, explorar logs y diffs, gestionar ramas y remotos e incluso grafos de commits. Todo mediante el teclado, lo cual encaja muy bien con el flujo de Neovim.\nSu instalación se realiza por medio de pacman:\nSolo requiere que la identidad se entregue por medio de los comandos habituales:",
+    "crumbs": [
+      "Preparación del entorno en Neovim",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Una nota sobre LazyGit</span>"
+    ]
+  },
+  {
+    "objectID": "01-preliminares/lazygit.html#instalación",
+    "href": "01-preliminares/lazygit.html#instalación",
+    "title": "3  Una nota sobre LazyGit",
+    "section": "",
+    "text": "sudo pacman -S lazygit",
+    "crumbs": [
+      "Preparación del entorno en Neovim",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Una nota sobre LazyGit</span>"
+    ]
+  },
+  {
+    "objectID": "01-preliminares/lazygit.html#configuración",
+    "href": "01-preliminares/lazygit.html#configuración",
+    "title": "3  Una nota sobre LazyGit",
+    "section": "3.2 Configuración",
+    "text": "3.2 Configuración\nEs necesario darle las credenciales a Git:\ngit config --global user.name \"Nombre\"\ngit config --global user.email \"correo@email.com\"\nSi se desea evitar que en cada push se solicite el token, se puede configurar el tiempo que el sistema operativo la guarda en caché. Por ejemplo, se muestra como darle una hora de espera:\ngit config --global credential.helper 'cache --timeout 3600'",
+    "crumbs": [
+      "Preparación del entorno en Neovim",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Una nota sobre LazyGit</span>"
+    ]
+  },
+  {
+    "objectID": "01-preliminares/lazygit.html#atajos-de-teclado",
+    "href": "01-preliminares/lazygit.html#atajos-de-teclado",
+    "title": "3  Una nota sobre LazyGit",
+    "section": "3.3 Atajos de teclado",
+    "text": "3.3 Atajos de teclado\n\nNota: Los atajos por defecto varían según el panel activo. Si se presiona ? dentro de LazyGit se puede ver la lista completa de atajos del panel actual [citation:1][citation:11].\n\n\n\n3.3.1 Navegación global\n\n\n\n\n\n\n\nTecla\nAcción\n\n\n\n\nTab / Shift+Tab\nSiguiente / anterior panel [citation:11][citation:14]\n\n\n1–5\nSaltar directamente a un panel por número [citation:1][citation:11]\n\n\nh / l\nMoverse entre paneles (izquierda / derecha) [citation:1]\n\n\nj / k\nMoverse hacia abajo / arriba en listas [citation:1][citation:14]\n\n\nEnter\nEntrar en el elemento seleccionado [citation:14]\n\n\nEsc\nVolver atrás / cerrar panel [citation:14]\n\n\n?\nMostrar atajos del panel actual [citation:1][citation:11]\n\n\nq\nSalir de LazyGit [citation:1][citation:11]\n\n\n/\nFiltrar o buscar en el panel actual [citation:1][citation:11]\n\n\n\n\n\n\n3.3.2 Panel de archivos (Files)\n\n\n\n\n\n\n\nTecla\nAcción\n\n\n\n\nSpace\nPreparar / despreparar archivo (stage / unstage) [citation:11][citation:14]\n\n\na\nPreparar / despreparar todos los archivos [citation:11][citation:14]\n\n\nEnter\nAbrir vista de hunks para preparar líneas individuales [citation:11][citation:14]\n\n\nd\nDescartar cambios del archivo [citation:11][citation:14]\n\n\ne\nAbrir archivo en el editor externo [citation:11][citation:14]\n\n\nc\nHacer commit de los cambios preparados [citation:1][citation:11]\n\n\nA\nEnmendar el último commit con los cambios preparados [citation:11][citation:14]\n\n\nw\nCommit sin ejecutar hooks de pre-commit [citation:7][citation:11]\n\n\ns\nGuardar cambios en stash [citation:11]\n\n\nS\nMenú de opciones de stash [citation:11]\n\n\n\n\n3.3.2.1 Preparar líneas individuales (hunk view)\n\n\n\n\n\n\n\nTecla\nAcción\n\n\n\n\nSpace\nPreparar / despreparar línea seleccionada [citation:4][citation:11]\n\n\nv\nSelección visual de rango de líneas [citation:4][citation:11]\n\n\na\nSeleccionar / deseleccionar hunk completo [citation:4][citation:11]\n\n\nE\nEditar hunk en editor externo [citation:8][citation:11]\n\n\n\n\n\n\n\n3.3.3 Panel de ramas (Branches)\n\n\n\n\n\n\n\nTecla\nAcción\n\n\n\n\nSpace\nHacer checkout de la rama seleccionada [citation:7][citation:11]\n\n\nn\nCrear nueva rama [citation:7][citation:11]\n\n\nd\nOpciones de eliminación (local o remota) [citation:7][citation:11]\n\n\nr\nRebase de la rama actual sobre la seleccionada [citation:7][citation:11]\n\n\nM\nFusionar rama seleccionada en la actual [citation:5][citation:11]\n\n\nF\nForzar checkout (descarta cambios locales) [citation:5][citation:11]\n\n\nf\nFast-forward desde upstream [citation:5][citation:11]\n\n\nu\nOpciones de upstream (set, unset, reset) [citation:11]\n\n\np\nPull (traer cambios del remoto) [citation:1][citation:11]\n\n\nP\nPush (enviar cambios al remoto) [citation:1][citation:11]\n\n\n\n\n\n\n3.3.4 Panel de commits (Commits)\n\n\n\n\n\n\n\nTecla\nAcción\n\n\n\n\ns\nSquash: fusionar commit seleccionado con el anterior [citation:9][citation:11]\n\n\nf\nFixup: fusionar descartando el mensaje [citation:9][citation:11]\n\n\nr\nRenombrar mensaje del commit [citation:11][citation:14]\n\n\nd\nEliminar commit (drop) [citation:8][citation:11]\n\n\ne\nEditar commit (pausa el rebase aquí) [citation:2][citation:11]\n\n\ni\nIniciar rebase interactivo [citation:4][citation:11]\n\n\nCtrl+k / Ctrl+j\nMover commit hacia arriba / abajo [citation:4][citation:11]\n\n\nShift+c\nMarcar commit para cherry-pick [citation:4][citation:11]\n\n\nShift+v\nPegar commits marcados (cherry-pick) [citation:4][citation:11]\n\n\nA\nEnmendar este commit con cambios preparados [citation:11]\n\n\nb\nOpciones de bisect [citation:4][citation:11]\n\n\nCtrl+o\nCopiar hash abreviado del commit [citation:11]\n\n\ny\nCopiar atributo del commit (hash, URL, diff, mensaje) [citation:2]\n\n\n\n\n\n\n3.3.5 Panel de stash (Stash)\n\n\n\nTecla\nAcción\n\n\n\n\nSpace\nAplicar stash (mantenerlo) [citation:11][citation:12]\n\n\ng\nPop: aplicar y eliminar stash [citation:11][citation:12]\n\n\nd\nEliminar stash [citation:11]\n\n\nn\nCrear nueva rama desde el stash [citation:11][citation:12]\n\n\n\n\n\n\n3.3.6 Panel de tags (Tags)\n\n\n\n\n\n\n\nTecla\nAcción\n\n\n\n\nSpace\nCheckout del tag como HEAD separado [citation:7]\n\n\nn\nCrear nuevo tag desde el commit actual [citation:5][citation:7]\n\n\nd\nOpciones de eliminación (local o remota) [citation:7]\n\n\nP\nPush del tag seleccionado al remoto [citation:7]\n\n\n\n\n\n\n3.3.7 Panel de remotos (Remotes)\n\n\n\nTecla\nAcción\n\n\n\n\nd\nEliminar remoto seleccionado [citation:7][citation:12]\n\n\ne\nEditar nombre o URL del remoto [citation:12]\n\n\n\n\n\n\n3.3.8 Operaciones de deshacer / rehacer\n\n\n\n\n\n\n\nTecla\nAcción\n\n\n\n\nz\nDeshacer última acción (usa reflog) [citation:4][citation:11][citation:14]\n\n\nZ\nRehacer [citation:4][citation:11][citation:14]\n\n\n\n\nNota: Deshacer usa el reflog de Git, por lo que solo aplica a commits y ramas. No puede deshacer cambios en el working tree, stash, ni operaciones ya pusheadas [citation:4][citation:14].\n\n\n\n\n3.3.9 Menús contextuales útiles\n\n\n\n\n\n\n\nTecla\nAcción\n\n\n\n\nm\nMenú de opciones de merge / rebase (abortar, continuar, saltar) [citation:2][citation:10]\n\n\nW / Ctrl+e\nMenú de opciones de diff (comparar dos refs, invertir dirección) [citation:2][citation:10]\n\n\n@\nOpciones del log de comandos (mostrar/ocultar, enfocar) [citation:2][citation:10]\n\n\nCtrl+p\nOpciones de parche personalizado [citation:4][citation:10]\n\n\nR\nRefrescar estado de Git (no ejecuta fetch) [citation:9][citation:10]\n\n\n\n\n\n\n3.3.10 Atajos de comparación y diferencias\n\n\n\n\n\n\n\nTecla\nAcción\n\n\n\n\nShift+w\nMarcar commit/rama para comparar con otro [citation:4][citation:6]\n\n\nCtrl+w\nAlternar visualización de espacios en blanco en el diff [citation:2]\n\n\nCtrl+g\nSaltar a archivo dentro del diff [citation:2][citation:10]\n\n\n\n\n\n\n3.3.11 Resumen rápido de los más usados\n\n\n\nAtajo\nAcción\n\n\n\n\nSpace\nStage / unstage archivo o línea\n\n\nc\nCommit\n\n\nP\nPush\n\n\np\nPull\n\n\nn\nNueva rama\n\n\nd\nEliminar / descartar\n\n\ns\nSquash (commits)\n\n\nf\nFixup (commits)\n\n\nz\nDeshacer\n\n\n?\nAyuda del panel actual\n\n\nq\nSalir\n\n\n\n\n\n\n3.3.12 Referencias\n\nDocumentación oficial de LazyGit: https://github.com/jesseduffield/lazygit\nLista completa de atajos: https://github.com/jesseduffield/lazygit/blob/master/docs/keybindings/Keybindings_en.md\nConfiguración personalizada: https://github.com/jesseduffield/lazygit/blob/master/docs/Config.md",
+    "crumbs": [
+      "Preparación del entorno en Neovim",
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Una nota sobre LazyGit</span>"
+    ]
+  },
+  {
+    "objectID": "02-html/estructura.html",
+    "href": "02-html/estructura.html",
+    "title": "4  HTML: ¡Hola, mundo!",
+    "section": "",
+    "text": "4.1 Elementos del título\nEscribir el primer archivo HTML implica, para tener orden, crear una carpeta en la ubicación deseada para el proyecto. De nombre llevará ‘hola-mundo’.\nDentro de la carpeta se crea un archivo que se llamará ‘index.html’. Este archivo llevará escrito en su contenido\nSi le se le da doble clic, el archivo debería ser abierto con el navegador y solo se podrá observar la escueta frase que se escribió y nada más.\nHTML es un lenguaje de marcado, no de programación. Su estructura es definida por etiquetas estandarizadas, cuyo contenido es el que se puede modificar para crear sitios web.\nSe comienza por el título. El conjunto de etiquetas que se utilizan para ello son aquellas &lt;hx&gt;, donde ‘x’ se corresponde con el orden de título. Es decir, &lt;h1&gt; es el título o encabezado 1, &lt;h2&gt; es el título 2, y así sucesivamente.\nVuelva a ‘index.html’ y modifique el texto agregando lo siguiente al inicio:\nSerá necesario que refresque el sitio con",
+    "crumbs": [
+      "HTML",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>HTML: ¡Hola, mundo!</span>"
+    ]
+  },
+  {
+    "objectID": "02-html/estructura.html#elementos-del-título",
+    "href": "02-html/estructura.html#elementos-del-título",
+    "title": "4  HTML: ¡Hola, mundo!",
+    "section": "",
+    "text": "&lt;h1&gt;Este es un título&lt;/h1&gt;\n\n&lt;h2&gt;Este es un subtítulo&lt;/h2&gt;\n\n&lt;h3&gt;Este es un encabezado más pequeño&lt;/h3&gt;",
+    "crumbs": [
+      "HTML",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>HTML: ¡Hola, mundo!</span>"
+    ]
+  }
+]

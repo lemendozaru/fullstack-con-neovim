@@ -1,0 +1,2028 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="es" xml:lang="es"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>2&nbsp; Preparando el entorno para Typescript – Desarrollo Web Integral con Neovim</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../01-preliminares/lazygit.html" rel="next">
+<link href="../01-preliminares/preparando-entorno-html.html" rel="prev">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-bdef013736449b558503b8c4288ced90.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/kbd/kbd.js"></script>
+<link href="../site_libs/quarto-contrib/kbd/kbd.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No se han encontrado resultados",
+    "search-matching-documents-text": "documentos encontrados",
+    "search-copy-link-title": "Copiar el enlace en la búsqueda",
+    "search-hide-matches-text": "Ocultar resultados adicionales",
+    "search-more-match-text": "resultado adicional en este documento",
+    "search-more-matches-text": "resultados adicionales en este documento",
+    "search-clear-button-title": "Borrar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Buscar"
+  }
+}</script>
+
+
+</head>
+
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Saltar al contenido principal</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Barra de herramientas">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../01-preliminares/preparando-entorno-html.html">Preparación del entorno en Neovim</a></li><li class="breadcrumb-item"><a href="../01-preliminares/preparando-entorno-ts.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Preparando el entorno para Typescript</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Buscar" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Sitio web">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="../">Desarrollo Web Integral con Neovim</a> 
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Buscar"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Presentación</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Preparación del entorno en Neovim</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../01-preliminares/preparando-entorno-html.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Preparando Neovim para HTML</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../01-preliminares/preparando-entorno-ts.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Preparando el entorno para Typescript</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../01-preliminares/lazygit.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Una nota sobre LazyGit</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">HTML</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../02-html/estructura.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">HTML: ¡Hola, mundo!</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">Tabla de contenidos</h2>
+   
+  <ul>
+  <li><a href="#ejecutar-en-neovim" id="toc-ejecutar-en-neovim" class="nav-link active" data-scroll-target="#ejecutar-en-neovim"><span class="header-section-number">2.1</span> Ejecutar en Neovim:</a></li>
+  <li><a href="#instalar-servidores-adicionales-con-mason" id="toc-instalar-servidores-adicionales-con-mason" class="nav-link" data-scroll-target="#instalar-servidores-adicionales-con-mason"><span class="header-section-number">2.2</span> Instalar servidores adicionales con <em>Mason</em>:</a></li>
+  <li><a href="#configurar-todo" id="toc-configurar-todo" class="nav-link" data-scroll-target="#configurar-todo"><span class="header-section-number">2.3</span> Configurar todo</a></li>
+  <li><a href="#atajos-de-teclado" id="toc-atajos-de-teclado" class="nav-link" data-scroll-target="#atajos-de-teclado"><span class="header-section-number">2.4</span> Atajos de teclado</a>
+  <ul class="collapse">
+  <li><a href="#navegación-lsp-typescript-html-css-tailwind" id="toc-navegación-lsp-typescript-html-css-tailwind" class="nav-link" data-scroll-target="#navegación-lsp-typescript-html-css-tailwind"><span class="header-section-number">2.4.1</span> Navegación LSP (TypeScript, HTML, CSS, Tailwind)</a></li>
+  <li><a href="#acciones-de-código-y-refactorización" id="toc-acciones-de-código-y-refactorización" class="nav-link" data-scroll-target="#acciones-de-código-y-refactorización"><span class="header-section-number">2.4.2</span> Acciones de código y refactorización</a></li>
+  <li><a href="#formateo-y-linting" id="toc-formateo-y-linting" class="nav-link" data-scroll-target="#formateo-y-linting"><span class="header-section-number">2.4.3</span> Formateo y linting</a></li>
+  <li><a href="#diagnósticos-y-errores" id="toc-diagnósticos-y-errores" class="nav-link" data-scroll-target="#diagnósticos-y-errores"><span class="header-section-number">2.4.4</span> Diagnósticos y errores</a></li>
+  <li><a href="#archivos-y-búsqueda-telescope" id="toc-archivos-y-búsqueda-telescope" class="nav-link" data-scroll-target="#archivos-y-búsqueda-telescope"><span class="header-section-number">2.4.5</span> Archivos y búsqueda (Telescope)</a></li>
+  <li><a href="#edición-y-navegación-de-código" id="toc-edición-y-navegación-de-código" class="nav-link" data-scroll-target="#edición-y-navegación-de-código"><span class="header-section-number">2.4.6</span> Edición y navegación de código</a></li>
+  <li><a href="#movimiento-y-navegación" id="toc-movimiento-y-navegación" class="nav-link" data-scroll-target="#movimiento-y-navegación"><span class="header-section-number">2.4.7</span> Movimiento y navegación</a></li>
+  <li><a href="#ventanas-y-splits" id="toc-ventanas-y-splits" class="nav-link" data-scroll-target="#ventanas-y-splits"><span class="header-section-number">2.4.8</span> Ventanas y splits</a></li>
+  <li><a href="#terminal-integrada" id="toc-terminal-integrada" class="nav-link" data-scroll-target="#terminal-integrada"><span class="header-section-number">2.4.9</span> Terminal integrada</a></li>
+  <li><a href="#git-lazyvim" id="toc-git-lazyvim" class="nav-link" data-scroll-target="#git-lazyvim"><span class="header-section-number">2.4.10</span> Git (LazyVim)</a></li>
+  <li><a href="#atajos-específicos-de-quarto-markdown" id="toc-atajos-específicos-de-quarto-markdown" class="nav-link" data-scroll-target="#atajos-específicos-de-quarto-markdown"><span class="header-section-number">2.4.11</span> Atajos específicos de Quarto / Markdown</a></li>
+  <li><a href="#atajos-de-rstudio-modo-inserción" id="toc-atajos-de-rstudio-modo-inserción" class="nav-link" data-scroll-target="#atajos-de-rstudio-modo-inserción"><span class="header-section-number">2.4.12</span> Atajos de RStudio (modo inserción)</a></li>
+  <li><a href="#atajos-de-buffer" id="toc-atajos-de-buffer" class="nav-link" data-scroll-target="#atajos-de-buffer"><span class="header-section-number">2.4.13</span> Atajos de buffer</a></li>
+  <li><a href="#atajos-de-lazyvim-gestión-de-plugins" id="toc-atajos-de-lazyvim-gestión-de-plugins" class="nav-link" data-scroll-target="#atajos-de-lazyvim-gestión-de-plugins"><span class="header-section-number">2.4.14</span> Atajos de LazyVim (gestión de plugins)</a></li>
+  <li><a href="#atajos-de-búsqueda-y-reemplazo" id="toc-atajos-de-búsqueda-y-reemplazo" class="nav-link" data-scroll-target="#atajos-de-búsqueda-y-reemplazo"><span class="header-section-number">2.4.15</span> Atajos de búsqueda y reemplazo</a></li>
+  <li><a href="#atajos-de-edición-rápida" id="toc-atajos-de-edición-rápida" class="nav-link" data-scroll-target="#atajos-de-edición-rápida"><span class="header-section-number">2.4.16</span> Atajos de edición rápida</a></li>
+  <li><a href="#atajos-de-plegado-folding" id="toc-atajos-de-plegado-folding" class="nav-link" data-scroll-target="#atajos-de-plegado-folding"><span class="header-section-number">2.4.17</span> Atajos de plegado (folding)</a></li>
+  <li><a href="#atajos-de-noice-mensajes-y-notificaciones" id="toc-atajos-de-noice-mensajes-y-notificaciones" class="nav-link" data-scroll-target="#atajos-de-noice-mensajes-y-notificaciones"><span class="header-section-number">2.4.18</span> Atajos de Noice (mensajes y notificaciones)</a></li>
+  <li><a href="#atajos-de-trouble-diagnósticos" id="toc-atajos-de-trouble-diagnósticos" class="nav-link" data-scroll-target="#atajos-de-trouble-diagnósticos"><span class="header-section-number">2.4.19</span> Atajos de Trouble (diagnósticos)</a></li>
+  <li><a href="#atajos-de-pruebas-neotest-si-está-instalado" id="toc-atajos-de-pruebas-neotest-si-está-instalado" class="nav-link" data-scroll-target="#atajos-de-pruebas-neotest-si-está-instalado"><span class="header-section-number">2.4.20</span> Atajos de pruebas (neotest, si está instalado)</a></li>
+  <li><a href="#resumen-rápido-de-los-más-usados" id="toc-resumen-rápido-de-los-más-usados" class="nav-link" data-scroll-target="#resumen-rápido-de-los-más-usados"><span class="header-section-number">2.4.21</span> Resumen rápido de los más usados</a></li>
+  </ul></li>
+  <li><a href="#referencias" id="toc-referencias" class="nav-link" data-scroll-target="#referencias"><span class="header-section-number">2.5</span> Referencias</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Hilo de Ariadna"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../01-preliminares/preparando-entorno-html.html">Preparación del entorno en Neovim</a></li><li class="breadcrumb-item"><a href="../01-preliminares/preparando-entorno-ts.html"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Preparando el entorno para Typescript</span></a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Preparando el entorno para Typescript</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>LazyVim ya cuenta con el <em>Extra</em> de Typescript, por lo que solo hay que instalarlo y realizar su respectiva configuración. A continuación los pasos:</p>
+<section id="ejecutar-en-neovim" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="ejecutar-en-neovim"><span class="header-section-number">2.1</span> Ejecutar en Neovim:</h2>
+<pre class="vim"><code>:LazyExtras</code></pre>
+<p>Buscar <code>lang.Typescript</code> y presionar <kbd title="x" aria-hidden="true">x</kbd><span class="visually-hidden">x</span> para habilitarlo. Esto se ocupa de algunos ajustes básicos de manera automática en cuanto a formateador, <em>linting</em> y servidor de lenguaje.</p>
+</section>
+<section id="instalar-servidores-adicionales-con-mason" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="instalar-servidores-adicionales-con-mason"><span class="header-section-number">2.2</span> Instalar servidores adicionales con <em>Mason</em>:</h2>
+<pre class="vim"><code>:MasonInstall tailwindcss-language-server json-lsp js-debug-adapter</code></pre>
+<p>Esto se ocupa del autocompletado para Tailwind, la validación de los <code>json</code> y el debugger para Typescript.</p>
+</section>
+<section id="configurar-todo" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="configurar-todo"><span class="header-section-number">2.3</span> Configurar todo</h2>
+<p>En el archivo ‘~/.config/nvim/lua/plugins/web.lua’ se agrega:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode lua code-with-copy"><code class="sourceCode lua"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>        <span class="va">vtsls</span> <span class="op">=</span> <span class="op">{</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>          <span class="va">settings</span> <span class="op">=</span> <span class="op">{</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>            <span class="va">typescript</span> <span class="op">=</span> <span class="op">{</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>              <span class="va">inlayHints</span> <span class="op">=</span> <span class="op">{</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>                <span class="va">functionLikeReturnTypes</span> <span class="op">=</span> <span class="op">{</span> <span class="va">enabled</span> <span class="op">=</span> <span class="kw">true</span> <span class="op">},</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>                <span class="va">parameterNames</span> <span class="op">=</span> <span class="op">{</span> <span class="va">enabled</span> <span class="op">=</span> <span class="st">"literals"</span> <span class="op">},</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>                <span class="va">parameterTypes</span> <span class="op">=</span> <span class="op">{</span> <span class="va">enabled</span> <span class="op">=</span> <span class="kw">true</span> <span class="op">},</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>                <span class="va">propertyDeclarationTypes</span> <span class="op">=</span> <span class="op">{</span> <span class="va">enabled</span> <span class="op">=</span> <span class="kw">true</span> <span class="op">},</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>                <span class="va">variableTypes</span> <span class="op">=</span> <span class="op">{</span> <span class="va">enabled</span> <span class="op">=</span> <span class="kw">false</span> <span class="op">},</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>              <span class="op">},</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>              <span class="va">updateImportsOnFileMove</span> <span class="op">=</span> <span class="op">{</span> <span class="va">enabled</span> <span class="op">=</span> <span class="st">"always"</span> <span class="op">},</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>            <span class="op">},</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>            <span class="va">vtsls</span> <span class="op">=</span> <span class="op">{</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>              <span class="va">autoUseWorkspaceTsdk</span> <span class="op">=</span> <span class="kw">true</span><span class="op">,</span></span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>              <span class="va">experimental</span> <span class="op">=</span> <span class="op">{</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>                <span class="va">completion</span> <span class="op">=</span> <span class="op">{</span> <span class="va">enableServerSideFuzzyMatch</span> <span class="op">=</span> <span class="kw">true</span> <span class="op">},</span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>              <span class="op">},</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a>            <span class="op">},</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a>          <span class="op">},</span></span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>        <span class="op">},</span></span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a>        <span class="va">tailwindcss</span> <span class="op">=</span> <span class="op">{</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>          <span class="va">filetypes</span> <span class="op">=</span> <span class="op">{</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a>            <span class="st">"html"</span><span class="op">,</span></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>            <span class="st">"css"</span><span class="op">,</span></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>            <span class="st">"javascript"</span><span class="op">,</span></span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>            <span class="st">"javascriptreact"</span><span class="op">,</span></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>            <span class="st">"typescript"</span><span class="op">,</span></span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a>            <span class="st">"typescriptreact"</span><span class="op">,</span></span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a>            <span class="st">"vue"</span><span class="op">,</span></span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a>            <span class="st">"svelte"</span><span class="op">,</span></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a>          <span class="op">},</span></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>          <span class="va">settings</span> <span class="op">=</span> <span class="op">{</span></span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>            <span class="va">tailwindcss</span> <span class="op">=</span> <span class="op">{</span></span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>              <span class="va">emmetCompletions</span> <span class="op">=</span> <span class="kw">true</span><span class="op">,</span></span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>            <span class="op">},</span></span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>          <span class="op">},</span></span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a>        <span class="op">},</span></span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a>        <span class="va">jsonls</span> <span class="op">=</span> <span class="op">{</span></span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a>          <span class="va">settings</span> <span class="op">=</span> <span class="op">{</span></span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a>            <span class="va">json</span> <span class="op">=</span> <span class="op">{</span></span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a>              <span class="va">schemas</span> <span class="op">=</span> <span class="op">{</span></span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a>                <span class="op">{</span></span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a>                  <span class="va">fileMatch</span> <span class="op">=</span> <span class="op">{</span> <span class="st">"manifest.json"</span><span class="op">,</span> <span class="st">"manifest.webmanifest"</span> <span class="op">},</span></span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>                  <span class="va">url</span> <span class="op">=</span> <span class="st">"https://json.schemastore.org/web-manifest-combined.json"</span><span class="op">,</span></span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>                <span class="op">},</span></span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>              <span class="op">},</span></span>
+<span id="cb3-47"><a href="#cb3-47" aria-hidden="true" tabindex="-1"></a>            <span class="op">},</span></span>
+<span id="cb3-48"><a href="#cb3-48" aria-hidden="true" tabindex="-1"></a>          <span class="op">},</span></span>
+<span id="cb3-49"><a href="#cb3-49" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="atajos-de-teclado" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="atajos-de-teclado"><span class="header-section-number">2.4</span> Atajos de teclado</h2>
+<p>Aquí se recopilan los atajos de teclado más útiles para el desarrollo web full-stack (TypeScript, React, Next.js, HTML, CSS, Tailwind) en Neovim con LazyVim.</p>
+<blockquote class="blockquote">
+<p><strong>Nota</strong>: <code>&lt;leader&gt;</code> es la tecla espacio por defecto en LazyVim. <code>&lt;localleader&gt;</code> es <code>\</code> (barra invertida).</p>
+</blockquote>
+<hr>
+<section id="navegación-lsp-typescript-html-css-tailwind" class="level3" data-number="2.4.1">
+<h3 data-number="2.4.1" class="anchored" data-anchor-id="navegación-lsp-typescript-html-css-tailwind"><span class="header-section-number">2.4.1</span> Navegación LSP (TypeScript, HTML, CSS, Tailwind)</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Atajo</th>
+<th>Acción</th>
+<th>Modo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>gd</code></td>
+<td>Ir a definición</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>gD</code></td>
+<td>Ir a declaración</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>gr</code></td>
+<td>Ir a referencias</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>gI</code></td>
+<td>Ir a implementación</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>gy</code></td>
+<td>Ir a definición de tipo</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>K</code></td>
+<td>Hover (documentación)</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>gK</code></td>
+<td>Ayuda de firma (signature help)</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>&lt;c-k&gt;</code></td>
+<td>Ayuda de firma</td>
+<td>Insertar</td>
+</tr>
+<tr class="odd">
+<td><code>]]</code></td>
+<td>Siguiente referencia</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>[[</code></td>
+<td>Referencia anterior</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>&lt;a-n&gt;</code></td>
+<td>Siguiente referencia</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>&lt;a-p&gt;</code></td>
+<td>Referencia anterior</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>&lt;leader&gt;ss</code></td>
+<td>Símbolos del documento (LSP)</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>&lt;leader&gt;sS</code></td>
+<td>Símbolos del workspace (LSP)</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>gai</code></td>
+<td>Llamadas entrantes (call hierarchy)</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>gao</code></td>
+<td>Llamadas salientes (call hierarchy)</td>
+<td>Normal</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="acciones-de-código-y-refactorización" class="level3" data-number="2.4.2">
+<h3 data-number="2.4.2" class="anchored" data-anchor-id="acciones-de-código-y-refactorización"><span class="header-section-number">2.4.2</span> Acciones de código y refactorización</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Atajo</th>
+<th>Acción</th>
+<th>Modo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>&lt;leader&gt;ca</code></td>
+<td>Code actions (fix imports, refactors)</td>
+<td>Normal / Visual</td>
+</tr>
+<tr class="even">
+<td><code>&lt;leader&gt;cA</code></td>
+<td>Source actions</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>&lt;leader&gt;cr</code></td>
+<td>Renombrar símbolo</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>&lt;leader&gt;cR</code></td>
+<td>Renombrar archivo</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>&lt;leader&gt;co</code></td>
+<td>Organizar imports</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>&lt;leader&gt;cc</code></td>
+<td>Ejecutar codelens</td>
+<td>Normal / Visual</td>
+</tr>
+<tr class="odd">
+<td><code>&lt;leader&gt;cC</code></td>
+<td>Refrescar y mostrar codelens</td>
+<td>Normal</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="formateo-y-linting" class="level3" data-number="2.4.3">
+<h3 data-number="2.4.3" class="anchored" data-anchor-id="formateo-y-linting"><span class="header-section-number">2.4.3</span> Formateo y linting</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Atajo</th>
+<th>Acción</th>
+<th>Modo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>&lt;leader&gt;cf</code></td>
+<td>Formatear (Prettier)</td>
+<td>Normal / Visual</td>
+</tr>
+<tr class="even">
+<td><code>&lt;leader&gt;cd</code></td>
+<td>Ver diagnósticos (ESLint)</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>[d</code></td>
+<td>Diagnóstico anterior</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>]d</code></td>
+<td>Siguiente diagnóstico</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>&lt;leader&gt;cd</code></td>
+<td>Mostrar diagnósticos en ventana flotante</td>
+<td>Normal</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="diagnósticos-y-errores" class="level3" data-number="2.4.4">
+<h3 data-number="2.4.4" class="anchored" data-anchor-id="diagnósticos-y-errores"><span class="header-section-number">2.4.4</span> Diagnósticos y errores</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Atajo</th>
+<th>Acción</th>
+<th>Modo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>&lt;leader&gt;cd</code></td>
+<td>Mostrar diagnósticos</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>&lt;leader&gt;xx</code></td>
+<td>Diagnósticos en Trouble (si está instalado)</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>[d</code></td>
+<td>Ir al diagnóstico anterior</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>]d</code></td>
+<td>Ir al siguiente diagnóstico</td>
+<td>Normal</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="archivos-y-búsqueda-telescope" class="level3" data-number="2.4.5">
+<h3 data-number="2.4.5" class="anchored" data-anchor-id="archivos-y-búsqueda-telescope"><span class="header-section-number">2.4.5</span> Archivos y búsqueda (Telescope)</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Atajo</th>
+<th>Acción</th>
+<th>Modo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>&lt;leader&gt;&lt;space&gt;</code></td>
+<td>Buscar archivos</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>&lt;leader&gt;ff</code></td>
+<td>Buscar archivos</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>&lt;leader&gt;fg</code></td>
+<td>Buscar texto (grep)</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>&lt;leader&gt;fb</code></td>
+<td>Buscar buffers abiertos</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>&lt;leader&gt;fr</code></td>
+<td>Archivos recientes</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>&lt;leader&gt;fc</code></td>
+<td>Buscar en la configuración</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>&lt;leader&gt;fp</code></td>
+<td>Buscar proyectos</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>&lt;leader&gt;/</code></td>
+<td>Buscar en el buffer actual</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>&lt;leader&gt;sn</code></td>
+<td>Buscar en notificaciones</td>
+<td>Normal</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="edición-y-navegación-de-código" class="level3" data-number="2.4.6">
+<h3 data-number="2.4.6" class="anchored" data-anchor-id="edición-y-navegación-de-código"><span class="header-section-number">2.4.6</span> Edición y navegación de código</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Atajo</th>
+<th>Acción</th>
+<th>Modo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>gcc</code></td>
+<td>Comentar/descomentar línea</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>gc</code></td>
+<td>Comentar/descomentar selección</td>
+<td>Visual</td>
+</tr>
+<tr class="odd">
+<td><code>gco</code></td>
+<td>Añadir comentario al final de la línea</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>gcO</code></td>
+<td>Añadir comentario al inicio de la línea</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>gcap</code></td>
+<td>Comentar párrafo</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>sa</code></td>
+<td>Añadir texto alrededor (mini.surround)</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>sd</code></td>
+<td>Eliminar texto alrededor</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>sr</code></td>
+<td>Reemplazar texto alrededor</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>%</code></td>
+<td>Ir al par correspondiente</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>*</code></td>
+<td>Buscar palabra bajo el cursor</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>#</code></td>
+<td>Buscar palabra bajo el cursor hacia atrás</td>
+<td>Normal</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="movimiento-y-navegación" class="level3" data-number="2.4.7">
+<h3 data-number="2.4.7" class="anchored" data-anchor-id="movimiento-y-navegación"><span class="header-section-number">2.4.7</span> Movimiento y navegación</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Atajo</th>
+<th>Acción</th>
+<th>Modo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>gg</code></td>
+<td>Ir al inicio del archivo</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>G</code></td>
+<td>Ir al final del archivo</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>{</code></td>
+<td>Párrafo anterior</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>}</code></td>
+<td>Siguiente párrafo</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>%</code></td>
+<td>Ir al par correspondiente</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>H</code></td>
+<td>Inicio de la línea visible</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>M</code></td>
+<td>Centro de la línea visible</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>L</code></td>
+<td>Final de la línea visible</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>zz</code></td>
+<td>Centrar cursor en la pantalla</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>zt</code></td>
+<td>Cursor en la parte superior</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>zb</code></td>
+<td>Cursor en la parte inferior</td>
+<td>Normal</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="ventanas-y-splits" class="level3" data-number="2.4.8">
+<h3 data-number="2.4.8" class="anchored" data-anchor-id="ventanas-y-splits"><span class="header-section-number">2.4.8</span> Ventanas y splits</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Atajo</th>
+<th>Acción</th>
+<th>Modo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>&lt;c-w&gt;s</code></td>
+<td>Split horizontal</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>&lt;c-w&gt;v</code></td>
+<td>Split vertical</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>&lt;c-w&gt;h</code></td>
+<td>Ir al split izquierdo</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>&lt;c-w&gt;j</code></td>
+<td>Ir al split inferior</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>&lt;c-w&gt;k</code></td>
+<td>Ir al split superior</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>&lt;c-w&gt;l</code></td>
+<td>Ir al split derecho</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>&lt;c-w&gt;q</code></td>
+<td>Cerrar split</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>&lt;c-w&gt;o</code></td>
+<td>Cerrar todos los splits excepto el actual</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>&lt;c-w&gt;=</code></td>
+<td>Igualar tamaños de splits</td>
+<td>Normal</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="terminal-integrada" class="level3" data-number="2.4.9">
+<h3 data-number="2.4.9" class="anchored" data-anchor-id="terminal-integrada"><span class="header-section-number">2.4.9</span> Terminal integrada</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Atajo</th>
+<th>Acción</th>
+<th>Modo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>&lt;leader&gt;ft</code></td>
+<td>Abrir terminal flotante</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>&lt;leader&gt;fT</code></td>
+<td>Abrir terminal en split</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>&lt;c-/&gt;</code></td>
+<td>Alternar terminal</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>&lt;c-_&gt;</code></td>
+<td>Alternar terminal</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>:terminal</code></td>
+<td>Abrir terminal en buffer</td>
+<td>Comando</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="git-lazyvim" class="level3" data-number="2.4.10">
+<h3 data-number="2.4.10" class="anchored" data-anchor-id="git-lazyvim"><span class="header-section-number">2.4.10</span> Git (LazyVim)</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Atajo</th>
+<th>Acción</th>
+<th>Modo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>&lt;leader&gt;gg</code></td>
+<td>Abrir LazyGit</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>&lt;leader&gt;gf</code></td>
+<td>Ver archivo en Git</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>&lt;leader&gt;gl</code></td>
+<td>Ver log de Git</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>&lt;leader&gt;gs</code></td>
+<td>Ver estado de Git</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>&lt;leader&gt;gb</code></td>
+<td>Ver blame</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>&lt;leader&gt;gd</code></td>
+<td>Ver diff</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>]c</code></td>
+<td>Siguiente cambio (hunk)</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>[c</code></td>
+<td>Cambio anterior (hunk)</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>&lt;leader&gt;ghs</code></td>
+<td>Stage hunk</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>&lt;leader&gt;ghr</code></td>
+<td>Reset hunk</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>&lt;leader&gt;ghp</code></td>
+<td>Preview hunk</td>
+<td>Normal</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="atajos-específicos-de-quarto-markdown" class="level3" data-number="2.4.11">
+<h3 data-number="2.4.11" class="anchored" data-anchor-id="atajos-específicos-de-quarto-markdown"><span class="header-section-number">2.4.11</span> Atajos específicos de Quarto / Markdown</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Atajo</th>
+<th>Acción</th>
+<th>Modo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>&lt;localleader&gt;rc</code></td>
+<td>Ejecutar celda actual</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>&lt;localleader&gt;ra</code></td>
+<td>Ejecutar celdas superiores</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>&lt;localleader&gt;rA</code></td>
+<td>Ejecutar todas las celdas</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>&lt;localleader&gt;rl</code></td>
+<td>Ejecutar línea actual</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>&lt;localleader&gt;qp</code></td>
+<td>Vista previa de Quarto</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>&lt;localleader&gt;mi</code></td>
+<td>Inicializar kernel (Molten)</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>&lt;localleader&gt;rr</code></td>
+<td>Reevaluar celda</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>&lt;localleader&gt;rd</code></td>
+<td>Eliminar salida de celda</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>&lt;localleader&gt;oh</code></td>
+<td>Ocultar salida</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>[c</code></td>
+<td>Bloque de código anterior</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>]c</code></td>
+<td>Siguiente bloque de código</td>
+<td>Normal</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="atajos-de-rstudio-modo-inserción" class="level3" data-number="2.4.12">
+<h3 data-number="2.4.12" class="anchored" data-anchor-id="atajos-de-rstudio-modo-inserción"><span class="header-section-number">2.4.12</span> Atajos de RStudio (modo inserción)</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Atajo</th>
+<th>Acción</th>
+<th>Modo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>&lt;a--&gt;</code></td>
+<td>Insertar <code>&lt;-</code></td>
+<td>Insertar</td>
+</tr>
+<tr class="even">
+<td><code>&lt;a-+&gt;</code></td>
+<td>Insertar <code>|&gt;</code></td>
+<td>Insertar</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="atajos-de-buffer" class="level3" data-number="2.4.13">
+<h3 data-number="2.4.13" class="anchored" data-anchor-id="atajos-de-buffer"><span class="header-section-number">2.4.13</span> Atajos de buffer</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Atajo</th>
+<th>Acción</th>
+<th>Modo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>&lt;leader&gt;,</code></td>
+<td>Buscar buffers</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>&lt;leader&gt;bb</code></td>
+<td>Cambiar al otro buffer</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>&lt;leader&gt;bd</code></td>
+<td>Cerrar buffer</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>&lt;leader&gt;bD</code></td>
+<td>Cerrar buffer y ventana</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>&lt;leader&gt;bo</code></td>
+<td>Cerrar otros buffers</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>&lt;leader&gt;bp</code></td>
+<td>Fijar buffer</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>&lt;leader&gt;br</code></td>
+<td>Cerrar buffers a la derecha</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>&lt;leader&gt;bl</code></td>
+<td>Cerrar buffers a la izquierda</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>&lt;S-h&gt;</code></td>
+<td>Buffer anterior</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>&lt;S-l&gt;</code></td>
+<td>Siguiente buffer</td>
+<td>Normal</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="atajos-de-lazyvim-gestión-de-plugins" class="level3" data-number="2.4.14">
+<h3 data-number="2.4.14" class="anchored" data-anchor-id="atajos-de-lazyvim-gestión-de-plugins"><span class="header-section-number">2.4.14</span> Atajos de LazyVim (gestión de plugins)</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Atajo</th>
+<th>Acción</th>
+<th>Modo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>&lt;leader&gt;l</code></td>
+<td>Abrir Lazy</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>&lt;leader&gt;L</code></td>
+<td>Abrir LazyExtras</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>:Lazy</code></td>
+<td>Abrir Lazy</td>
+<td>Comando</td>
+</tr>
+<tr class="even">
+<td><code>:LazyExtras</code></td>
+<td>Abrir LazyExtras</td>
+<td>Comando</td>
+</tr>
+<tr class="odd">
+<td><code>:Mason</code></td>
+<td>Abrir Mason</td>
+<td>Comando</td>
+</tr>
+<tr class="even">
+<td><code>:Lazy sync</code></td>
+<td>Sincronizar plugins</td>
+<td>Comando</td>
+</tr>
+<tr class="odd">
+<td><code>:Lazy update</code></td>
+<td>Actualizar plugins</td>
+<td>Comando</td>
+</tr>
+<tr class="even">
+<td><code>:Lazy clean</code></td>
+<td>Limpiar plugins no usados</td>
+<td>Comando</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="atajos-de-búsqueda-y-reemplazo" class="level3" data-number="2.4.15">
+<h3 data-number="2.4.15" class="anchored" data-anchor-id="atajos-de-búsqueda-y-reemplazo"><span class="header-section-number">2.4.15</span> Atajos de búsqueda y reemplazo</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Atajo</th>
+<th>Acción</th>
+<th>Modo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/</code></td>
+<td>Buscar hacia adelante</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>?</code></td>
+<td>Buscar hacia atrás</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>n</code></td>
+<td>Siguiente coincidencia</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>N</code></td>
+<td>Coincidencia anterior</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>:%s/viejo/nuevo/g</code></td>
+<td>Reemplazar en todo el archivo</td>
+<td>Comando</td>
+</tr>
+<tr class="even">
+<td><code>:s/viejo/nuevo/g</code></td>
+<td>Reemplazar en la línea actual</td>
+<td>Comando</td>
+</tr>
+<tr class="odd">
+<td><code>:s/viejo/nuevo/gc</code></td>
+<td>Reemplazar con confirmación</td>
+<td>Comando</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="atajos-de-edición-rápida" class="level3" data-number="2.4.16">
+<h3 data-number="2.4.16" class="anchored" data-anchor-id="atajos-de-edición-rápida"><span class="header-section-number">2.4.16</span> Atajos de edición rápida</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Atajo</th>
+<th>Acción</th>
+<th>Modo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>ciw</code></td>
+<td>Cambiar palabra interior</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>ci"</code></td>
+<td>Cambiar contenido entre comillas</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>ci'</code></td>
+<td>Cambiar contenido entre comillas simples</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>ci(</code></td>
+<td>Cambiar contenido entre paréntesis</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>ci{</code></td>
+<td>Cambiar contenido entre llaves</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>ci[</code></td>
+<td>Cambiar contenido entre corchetes</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>cit</code></td>
+<td>Cambiar contenido de etiqueta HTML</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>diw</code></td>
+<td>Eliminar palabra interior</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>di"</code></td>
+<td>Eliminar contenido entre comillas</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>dit</code></td>
+<td>Eliminar contenido de etiqueta HTML</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>yiw</code></td>
+<td>Copiar palabra interior</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>viw</code></td>
+<td>Seleccionar palabra interior</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>vit</code></td>
+<td>Seleccionar contenido de etiqueta HTML</td>
+<td>Normal</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="atajos-de-plegado-folding" class="level3" data-number="2.4.17">
+<h3 data-number="2.4.17" class="anchored" data-anchor-id="atajos-de-plegado-folding"><span class="header-section-number">2.4.17</span> Atajos de plegado (folding)</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Atajo</th>
+<th>Acción</th>
+<th>Modo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>za</code></td>
+<td>Alternar plegado</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>zo</code></td>
+<td>Abrir plegado</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>zc</code></td>
+<td>Cerrar plegado</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>zR</code></td>
+<td>Abrir todos los plegados</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>zM</code></td>
+<td>Cerrar todos los plegados</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>zj</code></td>
+<td>Ir al siguiente plegado</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>zk</code></td>
+<td>Ir al plegado anterior</td>
+<td>Normal</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="atajos-de-noice-mensajes-y-notificaciones" class="level3" data-number="2.4.18">
+<h3 data-number="2.4.18" class="anchored" data-anchor-id="atajos-de-noice-mensajes-y-notificaciones"><span class="header-section-number">2.4.18</span> Atajos de Noice (mensajes y notificaciones)</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Atajo</th>
+<th>Acción</th>
+<th>Modo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>:Noice</code></td>
+<td>Ver historial de mensajes</td>
+<td>Comando</td>
+</tr>
+<tr class="even">
+<td><code>:Noice errors</code></td>
+<td>Ver solo errores</td>
+<td>Comando</td>
+</tr>
+<tr class="odd">
+<td><code>:Noice last</code></td>
+<td>Ver último mensaje</td>
+<td>Comando</td>
+</tr>
+<tr class="even">
+<td><code>:Noice dismiss</code></td>
+<td>Descartar notificaciones</td>
+<td>Comando</td>
+</tr>
+<tr class="odd">
+<td><code>&lt;leader&gt;sn</code></td>
+<td>Buscar en notificaciones</td>
+<td>Normal</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="atajos-de-trouble-diagnósticos" class="level3" data-number="2.4.19">
+<h3 data-number="2.4.19" class="anchored" data-anchor-id="atajos-de-trouble-diagnósticos"><span class="header-section-number">2.4.19</span> Atajos de Trouble (diagnósticos)</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Atajo</th>
+<th>Acción</th>
+<th>Modo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>&lt;leader&gt;xx</code></td>
+<td>Abrir Trouble</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>&lt;leader&gt;xX</code></td>
+<td>Trouble: solo buffer actual</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>&lt;leader&gt;cs</code></td>
+<td>Trouble: símbolos</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>&lt;leader&gt;cl</code></td>
+<td>Trouble: LSP</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>&lt;leader&gt;xL</code></td>
+<td>Trouble: location list</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>&lt;leader&gt;xQ</code></td>
+<td>Trouble: quickfix list</td>
+<td>Normal</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="atajos-de-pruebas-neotest-si-está-instalado" class="level3" data-number="2.4.20">
+<h3 data-number="2.4.20" class="anchored" data-anchor-id="atajos-de-pruebas-neotest-si-está-instalado"><span class="header-section-number">2.4.20</span> Atajos de pruebas (neotest, si está instalado)</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Atajo</th>
+<th>Acción</th>
+<th>Modo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>&lt;leader&gt;tt</code></td>
+<td>Ejecutar test más cercano</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>&lt;leader&gt;tT</code></td>
+<td>Ejecutar todos los tests</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>&lt;leader&gt;tr</code></td>
+<td>Ejecutar test en archivo</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>&lt;leader&gt;td</code></td>
+<td>Debug test más cercano</td>
+<td>Normal</td>
+</tr>
+<tr class="odd">
+<td><code>&lt;leader&gt;to</code></td>
+<td>Mostrar salida del test</td>
+<td>Normal</td>
+</tr>
+<tr class="even">
+<td><code>&lt;leader&gt;tS</code></td>
+<td>Detener test</td>
+<td>Normal</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="resumen-rápido-de-los-más-usados" class="level3" data-number="2.4.21">
+<h3 data-number="2.4.21" class="anchored" data-anchor-id="resumen-rápido-de-los-más-usados"><span class="header-section-number">2.4.21</span> Resumen rápido de los más usados</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Atajo</th>
+<th>Acción</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>gd</code></td>
+<td>Ir a definición</td>
+</tr>
+<tr class="even">
+<td><code>gr</code></td>
+<td>Ir a referencias</td>
+</tr>
+<tr class="odd">
+<td><code>K</code></td>
+<td>Documentación hover</td>
+</tr>
+<tr class="even">
+<td><code>&lt;leader&gt;ca</code></td>
+<td>Code actions</td>
+</tr>
+<tr class="odd">
+<td><code>&lt;leader&gt;cr</code></td>
+<td>Renombrar</td>
+</tr>
+<tr class="even">
+<td><code>&lt;leader&gt;cf</code></td>
+<td>Formatear</td>
+</tr>
+<tr class="odd">
+<td><code>&lt;leader&gt;cd</code></td>
+<td>Diagnósticos</td>
+</tr>
+<tr class="even">
+<td><code>&lt;leader&gt;&lt;space&gt;</code></td>
+<td>Buscar archivos</td>
+</tr>
+<tr class="odd">
+<td><code>&lt;leader&gt;fg</code></td>
+<td>Buscar texto</td>
+</tr>
+<tr class="even">
+<td><code>&lt;leader&gt;gg</code></td>
+<td>LazyGit</td>
+</tr>
+<tr class="odd">
+<td><code>&lt;leader&gt;ft</code></td>
+<td>Terminal flotante</td>
+</tr>
+<tr class="even">
+<td><code>&lt;c-w&gt;v</code></td>
+<td>Split vertical</td>
+</tr>
+<tr class="odd">
+<td><code>&lt;c-w&gt;s</code></td>
+<td>Split horizontal</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+</section>
+<section id="referencias" class="level2" data-number="2.5">
+<h2 data-number="2.5" class="anchored" data-anchor-id="referencias"><span class="header-section-number">2.5</span> Referencias</h2>
+<ul>
+<li>Documentación de LazyVim: https://www.lazyvim.org/</li>
+<li>Documentación de nvim-lspconfig: https://github.com/neovim/nvim-lspconfig</li>
+<li>Documentación de Telescope: https://github.com/nvim-telescope/telescope.nvim</li>
+<li>Documentación de Noice: https://github.com/folke/noice.nvim</li>
+<li>Documentación de Trouble: https://github.com/folke/trouble.nvim</li>
+</ul>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiado");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiado");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Código desplazable","output":"Salida desplazable"};
+  </script>
+<nav class="page-navigation" aria-label="Página">
+  <div class="nav-page nav-page-previous">
+      <a href="../01-preliminares/preparando-entorno-html.html" class="pagination-link" aria-label="Preparando Neovim para HTML">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Preparando Neovim para HTML</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../01-preliminares/lazygit.html" class="pagination-link" aria-label="Una nota sobre LazyGit">
+        <span class="nav-page-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Una nota sobre LazyGit</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
