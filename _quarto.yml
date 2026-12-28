@@ -14,7 +14,9 @@ book:
   - part: "HTML"
     chapters:
       - 02-html/estructura.qmd
-
+  - part: "CSS"
+    chapters:
+      - 03-css/estilos.qmd
 
 lang: es
 

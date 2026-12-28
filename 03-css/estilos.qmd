@@ -1,0 +1,302 @@
+# CSS 
+
+En esta sección se verá como aplicar estilos a las páginas web mediante CSS. Con HTML se le dice al navegador qué mostrar y dónde. Con CSS personalizamos el cómo se muestra el contenido.
+
+## Agregando hoja de estilos
+
+El estilo que se da a las páginas web puede indicarse en el propio documento HTML. Sin embargo, es buena práctica agregar un archivo externo que lo incluya.
+
+Se crea una nueva carpeta en la que incluimos un archivo llamado 'index.html' y se le agrega otro nombrado 'style.css' por convención. Dentro de este último archivo se va a definir el color de las letras que conforman el título del sitio y de su respectivo fondo. Para ello se agregan las líneas:
+
+```css
+h1{
+  color:red;
+  background-color: blue;
+}
+```
+
+Se guardan los cambios y se edita ahora 'index.html' con el contenido que sigue:
+
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Esto es el contenido.">
+  <link rel="icon" type="" href="firefox-logo.svg">
+  <link rel="stylesheet" href="style.css">
+  <title>Página no tan tonota</title>
+</head>
+<body>
+<h1>Página tonota</h1> 
+<p>A continuación una imagen:</p>
+
+<img src="adio-tonotos.gif" title="Adiós"/>
+
+<p>Por cierto, esta línea se va a <br/> quebrar. </p>
+
+<h2>Cosas por hacer</h2>
+
+<ul>
+  <li>Dormir</li>
+  <li>Comer bien</li>
+  <li>Aprender HTML</li>
+</ul>
+
+<h2>Cómo dibujar un gato</h2>
+
+<ol>
+  <li>Tomar un papel</li>
+  <li>Tomar un lápiz</li>
+  <li>Dibujar el gato</li>
+</ol>
+</body>
+</html>
+```
+
+Abra el archivo HTML y verifique que el cambio de colores se haya realizado. El siguiente paso es modificar el tamaño y color de fuente para los párrafos. Para ello se edita 'style.css':
+
+```css
+p{
+  font-size: 15px;
+  color: darkred;
+}
+```
+
+## Estilizando con IDs
+
+En el archivo 'style.css' se agregó estilo para el encabezado y el párrafo, usando sus etiquetas. Pero también se pueden agregar identificadores a elementos HTML por separado.
+
+Lo primero a realizar es agregar un atributo **ID** al elemento. Por ejemplo, en 'index.html' al primer párrafo se le asigna `id="primerparrafo"`.
+
+Luego, se actualiza 'style.css' referenciando al ID mediante una almohadilla:
+
+```css
+#primerparrafo {
+  color:green;
+}
+```
+
+De igual manera, hay que actualizar el sitio para verificar los cambios.
+
+## Estilizando con clases
+
+Los identificadores deben ser únicos dentro del documento HTML. Eso los vuelve útiles, pero no cuando se desea aplicar el mismo estilo a varios elementos a la vez. Una buena alternativa es el uso de clases.
+
+El primer paso para agregar clases es añadir el atributo `class` a los elementos que lo requieran. Por ejemplo, se aplicará este enfoque con las listas presentes en 'index.html'.
+
+```html
+<h2>Cosas por hacer</h2>
+
+<ul>
+  <li class="facil">Dormir</li>
+  <li class="normal">Comer bien</li>
+  <li class="facil">Aprender HTML</li>
+</ul>
+
+<h2>Cómo dibujar un gato</h2>
+
+<ol>
+  <li class="facil">Tomar un papel</li>
+  <li class="facil">Tomar un lápiz</li>
+  <li class="dificil">Dibujar el gato</li>
+</ol>
+```
+
+Luego, en 'style.css' se definen las clases por medio de un punto:
+
+```css
+.facil { 
+  color: green;
+}
+
+.normal {
+  color: goldenrod;
+}
+
+.dificil {
+  color: red;
+}
+```
+
+## Modelo Box
+
+Es un concepto de capa muy importante en CSS. Para mostrar las bases de este modelo, se creará un nuevo archivo que se llamará 'boxmodel.html' con la estructura básica y un texto corto dentro de etiquetas `<div>`. A dicho texto se le agrega un ID "box" en su etiqueta `<div>`. 
+
+```html
+<!DOCTYPE html>
+<html lang="es>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="">
+  <title></title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="box">
+    ¡Hola, Caja!
+  </div>
+</body>
+</html>
+```
+
+Luego, en el archivo CSS se edita el color de fondo del ID:
+
+```css
+#box {
+  background-color: yellow;
+}
+```
+
+### Cambiando altura de la caja
+
+Se realiza en el css con los atributos `width` y `height`:
+
+```css
+#box {
+  background-color: yellow;
+  width: 200px;
+  height: 100px;
+}
+```
+
+### Agregando bordes
+
+Es un estilo CSS llamado tal cual. Por ejemplo, se da al mismo elemento `<div>` un borde sólido con una anchura de 2 píxeles. Refresque el sitio y vea el cambio.
+
+```css
+  border: 2px solid black;
+```
+
+### Márgenes
+
+Si se desea separar el texto de la esquina del navegador, hay dos opciones: primera, `padding`, la cual separa el texto de la caja, pero internamente. Y la segunda es `margin`, la cual separa la caja de la esquina.
+
+Agregue la siguiente línea y observe el cambio:
+
+```html
+  padding: 20px;
+```
+
+Ahora agregue la siguiente y note la diferencia:
+
+```html
+  margin: 20px;
+```
+
+Darle un solo valor a `padding` hace que este se aplique a todos los lados de la caja. Se le puede dar hasta cuatro valores, tomándolos en sentido horario (arriba, derecha, abajo, izquierda).
+
+## Alineación
+
+Se sigue trabajando con elementos `<div>`, los cuales pueden ser alineados mediante css.
+
+Tome el ID "box" y agregue la línea:
+
+```css
+  text-align: center;
+```
+
+Y el texto debe alinearse al centro de la caja. 
+
+El proceso es un poco diferente para la vertical, ya que requiere de dos pasos, primero: alinear el texto en medio de la caja y segundo: decirle al navegador cuánto mide la caja. Agregue las dos líneas al final del código en `#box`:
+
+```css
+  vertical-align: middle;
+  line-height: 100px;
+```
+
+Al final, el fragmento de código para la ID `#box` se queda como se muestra:
+
+```css
+#box {
+  background-color: yellow;
+  width: 200px;
+  height: 100px;
+  padding: 20px;
+  border: 2px solid black;
+  margin: 20px;
+  text-align: center;
+  vertical-align: middle;
+  line-height: 100px;
+}
+```
+
+## Tipografía
+
+### Tamaño de fuente
+
+Cree dos nuevos archivos llamados 'fonts.html' y otro 'style2.css', respectivamente. En el primero se agrega la estructura básica html con un único enunciado en el cuerpo. 
+
+```html
+<body>
+  <p>
+    Este enunciado contiene letras cambiantes.
+  </p>
+</body>
+```
+
+En el archivo css se agrega un estilo al cuerpo:
+
+```css
+body {
+  font-size: 20px;
+}
+```
+
+### Tamaño relativo
+
+Consiste en hacer que un elemento pueda tener un tamaño diferente pero relativo a su elemento padre. Por ejemplo, haga que un párrafo tenga dos veces el tamaño del body (20px):
+
+```css
+p {
+  font-size: 2em;
+}
+```
+
+También puede hacer que el tamaño sea relativo a la raíz y no al cuerpo. La raíz en este caso es el elemento `<html>`, por lo que la fuente tendrá el tamaño relativo a la raíz siempre y cuando esté definido. En caso contrario, se basa en el valor predeterminado que tenga el navegador.
+
+```css
+p {
+  font-size: 2rem;
+}
+```
+
+### Familia de fuente
+
+Se agrega la línea al css:
+
+```css
+  font-family: Arial, Courier;
+```
+
+### Estilo de fuente
+
+Esto se realiza "apuntando" a una palabra. En este caso, se hará con la palabra 'contiene'. En el html se hace el cambio:
+
+```html
+<body>
+  <p>
+    Este <span class="keypoint">enunciado</span> contiene letras cambiantes.
+  </p>
+</body>
+```
+
+Luego se edita el css seleccionando la clase `keypoint`:
+
+```css
+.keypoint {
+  font-style: italic;
+}
+```
+
+Se puede agregar peso y decoración a la fuente, solo incluyendo líneas como las siguientes:
+
+```css
+.keypoint {
+  font-style: italic;
+  font-weight: bold;
+  text-decoration: underline;
+}
+```
