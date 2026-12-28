@@ -179,7 +179,7 @@
     "href": "02-html/estructura.html",
     "title": "4  HTML: ¡Hola, mundo!",
     "section": "",
-    "text": "4.1 Elementos del título\nEscribir el primer archivo HTML implica, para tener orden, crear una carpeta en la ubicación deseada para el proyecto. De nombre llevará ‘hola-mundo’.\nDentro de la carpeta se crea un archivo que se llamará ‘index.html’. Este archivo llevará escrito en su contenido\nSi le se le da doble clic, el archivo debería ser abierto con el navegador y solo se podrá observar la escueta frase que se escribió y nada más.\nHTML es un lenguaje de marcado, no de programación. Su estructura es definida por etiquetas estandarizadas, cuyo contenido es el que se puede modificar para crear sitios web.\nSe comienza por el título. El conjunto de etiquetas que se utilizan para ello son aquellas &lt;hx&gt;, donde ‘x’ se corresponde con el orden de título. Es decir, &lt;h1&gt; es el título o encabezado 1, &lt;h2&gt; es el título 2, y así sucesivamente.\nVuelva a ‘index.html’ y modifique el texto agregando lo siguiente al inicio:\nSerá necesario que refresque el sitio con",
+    "text": "4.1 Elementos del título\nEscribir el primer archivo HTML implica, para tener orden, crear una carpeta en la ubicación deseada para el proyecto. De nombre llevará ‘hola-mundo’.\nDentro de la carpeta se crea un archivo que se llamará ‘index.html’. Este archivo llevará escrito en su contenido\nSi le se le da doble clic, el archivo debería ser abierto con el navegador y solo se podrá observar la escueta frase que se escribió y nada más.\nHTML es un lenguaje de marcado, no de programación. Su estructura es definida por etiquetas estandarizadas, cuyo contenido es el que se puede modificar para crear sitios web.\nSe comienza por el título. El conjunto de etiquetas que se utilizan para ello son aquellas &lt;hx&gt;, donde ‘x’ se corresponde con el orden de título. Es decir, &lt;h1&gt; es el título o encabezado 1, &lt;h2&gt; es el título 2, y así sucesivamente.\nVuelva a ‘index.html’ y modifique el texto agregando lo siguiente al inicio:\nSerá necesario que refresque el sitio con F5F5 en su navegador.",
     "crumbs": [
       "HTML",
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>HTML: ¡Hola, mundo!</span>"
@@ -191,6 +191,83 @@
     "title": "4  HTML: ¡Hola, mundo!",
     "section": "",
     "text": "&lt;h1&gt;Este es un título&lt;/h1&gt;\n\n&lt;h2&gt;Este es un subtítulo&lt;/h2&gt;\n\n&lt;h3&gt;Este es un encabezado más pequeño&lt;/h3&gt;",
+    "crumbs": [
+      "HTML",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>HTML: ¡Hola, mundo!</span>"
+    ]
+  },
+  {
+    "objectID": "02-html/estructura.html#párrafos",
+    "href": "02-html/estructura.html#párrafos",
+    "title": "4  HTML: ¡Hola, mundo!",
+    "section": "4.2 Párrafos",
+    "text": "4.2 Párrafos\nLos párrafos en HTML están controlados también por etiquetas. Sin ellas, un texto se considera una sola línea, sin importar su tamaño.\nLa etiqueta para definir un párrafo es\n&lt;p&gt;Esto es un párrafo.&lt;/p&gt;\n&lt;p&gt;Y esto es otro párrafo.&lt;/p&gt;",
+    "crumbs": [
+      "HTML",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>HTML: ¡Hola, mundo!</span>"
+    ]
+  },
+  {
+    "objectID": "02-html/estructura.html#enlaces",
+    "href": "02-html/estructura.html#enlaces",
+    "title": "4  HTML: ¡Hola, mundo!",
+    "section": "4.3 Enlaces",
+    "text": "4.3 Enlaces\nSi se desea incluir enlaces o links funcionales, debe realizarse con la etiqueta &lt;a&gt;\n&lt;a href=\"https://github.com\" title=\"Control de versiones\"&gt;enlace&lt;/a&gt;\nEn este caso, la etiqueta contiene lo que se llama atributos, los cuales es importante notar que se colocan antes del corchete angular de cierre de la misma. En este caso, href= es la dirección a donde apunta el enlace y title= es el mensaje que aparece cuando se coloca el cursor sobre el enlace en sí, pero sin dar clic. Y lo que se desea que se lea en el enlace como tal se escribe dentro de las etiquetas &lt;a&gt; y &lt;/a&gt;.",
+    "crumbs": [
+      "HTML",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>HTML: ¡Hola, mundo!</span>"
+    ]
+  },
+  {
+    "objectID": "02-html/estructura.html#imágenes",
+    "href": "02-html/estructura.html#imágenes",
+    "title": "4  HTML: ¡Hola, mundo!",
+    "section": "4.4 Imágenes",
+    "text": "4.4 Imágenes\nSe sigue la misma lógica que con los enlaces, aunque la etiqueta es distinta. A continuación un ejemplo de carga de imagen:\n&lt;img src=\"adio-tonotos.gif\"/&gt;",
+    "crumbs": [
+      "HTML",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>HTML: ¡Hola, mundo!</span>"
+    ]
+  },
+  {
+    "objectID": "02-html/estructura.html#salto-de-línea",
+    "href": "02-html/estructura.html#salto-de-línea",
+    "title": "4  HTML: ¡Hola, mundo!",
+    "section": "4.5 Salto de línea",
+    "text": "4.5 Salto de línea\nParecido a los párrafos, aunque en realidad es para quebrar la línea de texto, pero sin crear un párrafo nuevo. Es la etiqueta &lt;br/&gt;. Por ejemplo,\n&lt;p&gt;Por cierto, esta línea se va a &lt;br/&gt; quebrar. &lt;/p&gt;",
+    "crumbs": [
+      "HTML",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>HTML: ¡Hola, mundo!</span>"
+    ]
+  },
+  {
+    "objectID": "02-html/estructura.html#listas",
+    "href": "02-html/estructura.html#listas",
+    "title": "4  HTML: ¡Hola, mundo!",
+    "section": "4.6 Listas",
+    "text": "4.6 Listas\n\n4.6.1 Listas sin orden\nParecidas a una lista de compras, el orden en el que aparecen los elementos no es relevante. Usualmente contienen viñetas o bullets precediendo cada objeto de las mismas.\nSe utilizan dos etiquetas para una lista sin orden: una para indicar que lo que viene es una lista y otra para identificar los elementos que la conforman.\n&lt;ul&gt;\n  &lt;li&gt;Dormir&lt;/li&gt;\n  &lt;li&gt;Comer bien&lt;/li&gt;\n  &lt;li&gt;Aprender HTML&lt;/li&gt;\n&lt;/ul&gt;\n\n\n4.6.2 Listas ordenadas\nEn este caso sí es relevante el orden de los elementos. La lógica es la misma, dos etiquetas para identificar tanto la lista como sus elementos:\n&lt;ol&gt;\n  &lt;li&gt;Tomar un papel&lt;/li&gt;\n  &lt;li&gt;Tomar un lápiz&lt;/li&gt;\n  &lt;li&gt;Dibujar el gato&lt;/li&gt;\n&lt;/ol&gt;",
+    "crumbs": [
+      "HTML",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>HTML: ¡Hola, mundo!</span>"
+    ]
+  },
+  {
+    "objectID": "02-html/estructura.html#formularios",
+    "href": "02-html/estructura.html#formularios",
+    "title": "4  HTML: ¡Hola, mundo!",
+    "section": "4.7 Formularios",
+    "text": "4.7 Formularios\nSe abordará el uso de elementos que permitan la comunicación con el sitio web, desde la entrada de datos, la barra de búsqueda o la recolección de datos para enviarlos a un sistema de respaldo.\n\n4.7.1 Formulario básico\nSe crea un formulario agregando las etiquetas &lt;form&gt; para apertura y clausura. Si se desea incluir una caja de texto se usa la etiqueta &lt;input&gt;, cuyo atributo type= le permite saber qué esperar. A continuación se muestra cómo incluir cajas de texto que esperan texto y un número, respectivamente, y un botón para enviarlos:\n&lt;form&gt;\n  Nombre: &lt;input type=\"text\" name=\"\" value=\"\"&gt;\n  Edad: &lt;input type=\"number\"&gt;\n  &lt;input type=\"submit\" name=\"\" value=\"Guardar\"&gt;\n&lt;/form&gt;\n\n\n4.7.2 Agrupar formas\nAlgo que se nota en el formulario anterior es que todos sus elementos están en una sola línea. Para ello, se usa la etiqueta &lt;div&gt;:\n&lt;form&gt;\n  &lt;div&gt;\n  Nombre: &lt;input type=\"text\" name=\"\" value=\"\"&gt;\n  &lt;/div&gt;\n  &lt;div&gt;\n    Edad: &lt;input type=\"number\" name=\"\" value=\"\"&gt;\n  &lt;/div&gt;\n  &lt;div&gt;\n    &lt;input type=\"submit\" name=\"\" value=\"Guardar\"&gt;\n &lt;/div&gt;\n&lt;/form&gt;\n\n\n4.7.3 Más campos de formulario\n\n4.7.3.1 Checkbox\nSe utilizan para confirmar si algo es cierto o no. Lo ideal es incluirlo dentro de un &lt;div&gt; para que aparezca en otra línea:\n  &lt;div&gt;\n    &lt;input type=\"checkbox\" name=\"\" value=\"\"/&gt; ¿Está inscrito?\n  &lt;/div&gt;\n\n\n4.7.3.2 Área de texto\nEs una entrada que admite múltiples líneas de texto. A continuación cómo se agrega:\n  &lt;div&gt;\n    &lt;textarea rows=\"\" cols=\"\"&gt;&lt;/textarea&gt;\n  &lt;/div&gt;\nAl momento de refrescar el sitio se puede observar que el área de texto permite que el usuario la redimensione.\n\n\n4.7.3.3 Atributos requeridos\nSe puede indicar que un atributo es necesario que se llene. Por ejemplo, que sea obligatorio que el usuario indique su nombre y edad. Se consigue agregando el texo ‘required’ en los campos deseados.\nPor otro lado, se puede dejar el checkbox verificado por defecto. Enseguida se muestra el código completo:\n&lt;form&gt;\n  &lt;div&gt;\n    Nombre: &lt;input type=\"text\" name=\"\" value=\"\" required /&gt;\n  &lt;/div&gt;\n  &lt;div&gt;\n    Edad: &lt;input type=\"number\" name=\"\" value=\"\" required /&gt;\n  &lt;/div&gt;\n  &lt;div&gt;\n    &lt;input type=\"submit\" name=\"\" value=\"Guardar\"/&gt;\n  &lt;/div&gt;\n  &lt;div&gt;\n    &lt;input type=\"checkbox\" name=\"\" value=\"\" checked /&gt; ¿Está inscrito?\n  &lt;/div&gt;\n  Comentarios:\n  &lt;div&gt;\n    &lt;textarea rows=\"\" cols=\"\"&gt;&lt;/textarea&gt;\n  &lt;/div&gt;\n&lt;/form&gt;\n\n\n4.7.3.4 Elemento Select\nPermite incluir un menú de opciones. Por ejemplo, para elegir un color (pero dejando al rojo como predeterminado):\n  \n  &lt;div&gt;\n    Color:\n    &lt;select&gt;\n      &lt;option selected&gt;Rojo&lt;/option&gt;\n      &lt;option&gt;Azul&lt;/option&gt;\n      &lt;option&gt;Verde&lt;/option&gt;\n    &lt;/select&gt;\n  &lt;/div&gt;\nSi se da el caso de requerir que el usuario seleccione más de una opción, puede realizarse como sigue:\n  &lt;div&gt;\n    Países:\n    &lt;select multiple&gt;\n      &lt;option selected&gt;México&lt;/option&gt;\n      &lt;option&gt;Colombia&lt;/option&gt;\n      &lt;option&gt;Brasil&lt;/option&gt;\n      &lt;option&gt;Cuba&lt;/option&gt;\n    &lt;/select&gt;\n  &lt;/div&gt;",
+    "crumbs": [
+      "HTML",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>HTML: ¡Hola, mundo!</span>"
+    ]
+  },
+  {
+    "objectID": "02-html/estructura.html#tablas",
+    "href": "02-html/estructura.html#tablas",
+    "title": "4  HTML: ¡Hola, mundo!",
+    "section": "4.8 Tablas",
+    "text": "4.8 Tablas",
     "crumbs": [
       "HTML",
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>HTML: ¡Hola, mundo!</span>"

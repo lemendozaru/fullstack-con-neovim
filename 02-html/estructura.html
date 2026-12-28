@@ -83,6 +83,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
 <link href="../site_libs/bootstrap/bootstrap-bdef013736449b558503b8c4288ced90.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/kbd/kbd.js"></script>
+<link href="../site_libs/quarto-contrib/kbd/kbd.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -138,9 +140,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Sitio web">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
-      <a href="../">
-      Desarrollo Web Integral con Neovim
-      </a> 
+      <a href="../">Desarrollo Web Integral con Neovim</a> 
     </div>
       </div>
         <div class="mt-2 flex-shrink-0 align-items-center">
@@ -207,6 +207,22 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
    
   <ul>
   <li><a href="#elementos-del-título" id="toc-elementos-del-título" class="nav-link active" data-scroll-target="#elementos-del-título"><span class="header-section-number">4.1</span> Elementos del título</a></li>
+  <li><a href="#párrafos" id="toc-párrafos" class="nav-link" data-scroll-target="#párrafos"><span class="header-section-number">4.2</span> Párrafos</a></li>
+  <li><a href="#enlaces" id="toc-enlaces" class="nav-link" data-scroll-target="#enlaces"><span class="header-section-number">4.3</span> Enlaces</a></li>
+  <li><a href="#imágenes" id="toc-imágenes" class="nav-link" data-scroll-target="#imágenes"><span class="header-section-number">4.4</span> Imágenes</a></li>
+  <li><a href="#salto-de-línea" id="toc-salto-de-línea" class="nav-link" data-scroll-target="#salto-de-línea"><span class="header-section-number">4.5</span> Salto de línea</a></li>
+  <li><a href="#listas" id="toc-listas" class="nav-link" data-scroll-target="#listas"><span class="header-section-number">4.6</span> Listas</a>
+  <ul class="collapse">
+  <li><a href="#listas-sin-orden" id="toc-listas-sin-orden" class="nav-link" data-scroll-target="#listas-sin-orden"><span class="header-section-number">4.6.1</span> Listas sin orden</a></li>
+  <li><a href="#listas-ordenadas" id="toc-listas-ordenadas" class="nav-link" data-scroll-target="#listas-ordenadas"><span class="header-section-number">4.6.2</span> Listas ordenadas</a></li>
+  </ul></li>
+  <li><a href="#formularios" id="toc-formularios" class="nav-link" data-scroll-target="#formularios"><span class="header-section-number">4.7</span> Formularios</a>
+  <ul class="collapse">
+  <li><a href="#formulario-básico" id="toc-formulario-básico" class="nav-link" data-scroll-target="#formulario-básico"><span class="header-section-number">4.7.1</span> Formulario básico</a></li>
+  <li><a href="#agrupar-formas" id="toc-agrupar-formas" class="nav-link" data-scroll-target="#agrupar-formas"><span class="header-section-number">4.7.2</span> Agrupar formas</a></li>
+  <li><a href="#más-campos-de-formulario" id="toc-más-campos-de-formulario" class="nav-link" data-scroll-target="#más-campos-de-formulario"><span class="header-section-number">4.7.3</span> Más campos de formulario</a></li>
+  </ul></li>
+  <li><a href="#tablas" id="toc-tablas" class="nav-link" data-scroll-target="#tablas"><span class="header-section-number">4.8</span> Tablas</a></li>
   </ul>
 </nav>
     </div>
@@ -247,7 +263,149 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">h2</span><span class="dt">&gt;</span>Este es un subtítulo<span class="dt">&lt;/</span><span class="kw">h2</span><span class="dt">&gt;</span></span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">h3</span><span class="dt">&gt;</span>Este es un encabezado más pequeño<span class="dt">&lt;/</span><span class="kw">h3</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Será necesario que refresque el sitio con</p>
+<p>Será necesario que refresque el sitio con <kbd title="F5" aria-hidden="true">F5</kbd><span class="visually-hidden">F5</span> en su navegador.</p>
+</section>
+<section id="párrafos" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="párrafos"><span class="header-section-number">4.2</span> Párrafos</h2>
+<p>Los párrafos en HTML están controlados también por etiquetas. Sin ellas, un texto se considera una sola línea, sin importar su tamaño.</p>
+<p>La etiqueta para definir un párrafo es</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode html code-with-copy"><code class="sourceCode html"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">p</span><span class="dt">&gt;</span>Esto es un párrafo.<span class="dt">&lt;/</span><span class="kw">p</span><span class="dt">&gt;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">p</span><span class="dt">&gt;</span>Y esto es otro párrafo.<span class="dt">&lt;/</span><span class="kw">p</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="enlaces" class="level2" data-number="4.3">
+<h2 data-number="4.3" class="anchored" data-anchor-id="enlaces"><span class="header-section-number">4.3</span> Enlaces</h2>
+<p>Si se desea incluir enlaces o <em>links</em> funcionales, debe realizarse con la etiqueta <code>&lt;a&gt;</code></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode html code-with-copy"><code class="sourceCode html"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">a</span><span class="ot"> href</span><span class="op">=</span><span class="st">"https://github.com"</span><span class="ot"> title</span><span class="op">=</span><span class="st">"Control de versiones"</span><span class="dt">&gt;</span>enlace<span class="dt">&lt;/</span><span class="kw">a</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>En este caso, la etiqueta contiene lo que se llama <em>atributos</em>, los cuales es importante notar que se colocan antes del corchete angular de cierre de la misma. En este caso, <code>href=</code> es la dirección a donde apunta el enlace y <code>title=</code> es el mensaje que aparece cuando se coloca el cursor sobre el enlace en sí, pero sin dar clic. Y lo que se desea que se lea en el enlace como tal se escribe dentro de las etiquetas <code>&lt;a&gt;</code> y <code>&lt;/a&gt;</code>.</p>
+</section>
+<section id="imágenes" class="level2" data-number="4.4">
+<h2 data-number="4.4" class="anchored" data-anchor-id="imágenes"><span class="header-section-number">4.4</span> Imágenes</h2>
+<p>Se sigue la misma lógica que con los enlaces, aunque la etiqueta es distinta. A continuación un ejemplo de carga de imagen:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode html code-with-copy"><code class="sourceCode html"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">img</span><span class="ot"> src</span><span class="op">=</span><span class="st">"adio-tonotos.gif"</span><span class="dt">/&gt;</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="salto-de-línea" class="level2" data-number="4.5">
+<h2 data-number="4.5" class="anchored" data-anchor-id="salto-de-línea"><span class="header-section-number">4.5</span> Salto de línea</h2>
+<p>Parecido a los párrafos, aunque en realidad es para quebrar la línea de texto, pero sin crear un párrafo nuevo. Es la etiqueta <code>&lt;br/&gt;</code>. Por ejemplo,</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode html code-with-copy"><code class="sourceCode html"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">p</span><span class="dt">&gt;</span>Por cierto, esta línea se va a <span class="dt">&lt;</span><span class="kw">br</span><span class="dt">/&gt;</span> quebrar. <span class="dt">&lt;/</span><span class="kw">p</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="listas" class="level2" data-number="4.6">
+<h2 data-number="4.6" class="anchored" data-anchor-id="listas"><span class="header-section-number">4.6</span> Listas</h2>
+<section id="listas-sin-orden" class="level3" data-number="4.6.1">
+<h3 data-number="4.6.1" class="anchored" data-anchor-id="listas-sin-orden"><span class="header-section-number">4.6.1</span> Listas sin orden</h3>
+<p>Parecidas a una lista de compras, el orden en el que aparecen los elementos no es relevante. Usualmente contienen viñetas o <em>bullets</em> precediendo cada objeto de las mismas.</p>
+<p>Se utilizan dos etiquetas para una lista sin orden: una para indicar que lo que viene es una lista y otra para identificar los elementos que la conforman.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode html code-with-copy"><code class="sourceCode html"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">ul</span><span class="dt">&gt;</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;</span>Dormir<span class="dt">&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;</span>Comer bien<span class="dt">&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;</span>Aprender HTML<span class="dt">&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">ul</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="listas-ordenadas" class="level3" data-number="4.6.2">
+<h3 data-number="4.6.2" class="anchored" data-anchor-id="listas-ordenadas"><span class="header-section-number">4.6.2</span> Listas ordenadas</h3>
+<p>En este caso sí es relevante el orden de los elementos. La lógica es la misma, dos etiquetas para identificar tanto la lista como sus elementos:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode html code-with-copy"><code class="sourceCode html"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">ol</span><span class="dt">&gt;</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;</span>Tomar un papel<span class="dt">&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;</span>Tomar un lápiz<span class="dt">&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">li</span><span class="dt">&gt;</span>Dibujar el gato<span class="dt">&lt;/</span><span class="kw">li</span><span class="dt">&gt;</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">ol</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+<section id="formularios" class="level2" data-number="4.7">
+<h2 data-number="4.7" class="anchored" data-anchor-id="formularios"><span class="header-section-number">4.7</span> Formularios</h2>
+<p>Se abordará el uso de elementos que permitan la comunicación con el sitio web, desde la entrada de datos, la barra de búsqueda o la recolección de datos para enviarlos a un sistema de respaldo.</p>
+<section id="formulario-básico" class="level3" data-number="4.7.1">
+<h3 data-number="4.7.1" class="anchored" data-anchor-id="formulario-básico"><span class="header-section-number">4.7.1</span> Formulario básico</h3>
+<p>Se crea un formulario agregando las etiquetas <code>&lt;form&gt;</code> para apertura y clausura. Si se desea incluir una caja de texto se usa la etiqueta <code>&lt;input&gt;</code>, cuyo atributo <code>type=</code> le permite saber qué esperar. A continuación se muestra cómo incluir cajas de texto que esperan texto y un número, respectivamente, y un botón para enviarlos:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode html code-with-copy"><code class="sourceCode html"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">form</span><span class="dt">&gt;</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  Nombre: <span class="dt">&lt;</span><span class="kw">input</span><span class="ot"> type</span><span class="op">=</span><span class="st">"text"</span><span class="ot"> name</span><span class="op">=</span><span class="st">""</span><span class="ot"> value</span><span class="op">=</span><span class="st">""</span><span class="dt">&gt;</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  Edad: <span class="dt">&lt;</span><span class="kw">input</span><span class="ot"> type</span><span class="op">=</span><span class="st">"number"</span><span class="dt">&gt;</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">input</span><span class="ot"> type</span><span class="op">=</span><span class="st">"submit"</span><span class="ot"> name</span><span class="op">=</span><span class="st">""</span><span class="ot"> value</span><span class="op">=</span><span class="st">"Guardar"</span><span class="dt">&gt;</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">form</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="agrupar-formas" class="level3" data-number="4.7.2">
+<h3 data-number="4.7.2" class="anchored" data-anchor-id="agrupar-formas"><span class="header-section-number">4.7.2</span> Agrupar formas</h3>
+<p>Algo que se nota en el formulario anterior es que todos sus elementos están en una sola línea. Para ello, se usa la etiqueta <code>&lt;div&gt;</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode html code-with-copy"><code class="sourceCode html"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">form</span><span class="dt">&gt;</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">div</span><span class="dt">&gt;</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  Nombre: <span class="dt">&lt;</span><span class="kw">input</span><span class="ot"> type</span><span class="op">=</span><span class="st">"text"</span><span class="ot"> name</span><span class="op">=</span><span class="st">""</span><span class="ot"> value</span><span class="op">=</span><span class="st">""</span><span class="dt">&gt;</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">div</span><span class="dt">&gt;</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    Edad: <span class="dt">&lt;</span><span class="kw">input</span><span class="ot"> type</span><span class="op">=</span><span class="st">"number"</span><span class="ot"> name</span><span class="op">=</span><span class="st">""</span><span class="ot"> value</span><span class="op">=</span><span class="st">""</span><span class="dt">&gt;</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">div</span><span class="dt">&gt;</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;</span><span class="kw">input</span><span class="ot"> type</span><span class="op">=</span><span class="st">"submit"</span><span class="ot"> name</span><span class="op">=</span><span class="st">""</span><span class="ot"> value</span><span class="op">=</span><span class="st">"Guardar"</span><span class="dt">&gt;</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a> <span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">form</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="más-campos-de-formulario" class="level3" data-number="4.7.3">
+<h3 data-number="4.7.3" class="anchored" data-anchor-id="más-campos-de-formulario"><span class="header-section-number">4.7.3</span> Más campos de formulario</h3>
+<section id="checkbox" class="level4" data-number="4.7.3.1">
+<h4 data-number="4.7.3.1" class="anchored" data-anchor-id="checkbox"><span class="header-section-number">4.7.3.1</span> <em>Checkbox</em></h4>
+<p>Se utilizan para confirmar si algo es cierto o no. Lo ideal es incluirlo dentro de un <code>&lt;div&gt;</code> para que aparezca en otra línea:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode html code-with-copy"><code class="sourceCode html"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">div</span><span class="dt">&gt;</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;</span><span class="kw">input</span><span class="ot"> type</span><span class="op">=</span><span class="st">"checkbox"</span><span class="ot"> name</span><span class="op">=</span><span class="st">""</span><span class="ot"> value</span><span class="op">=</span><span class="st">""</span><span class="dt">/&gt;</span> ¿Está inscrito?</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="área-de-texto" class="level4" data-number="4.7.3.2">
+<h4 data-number="4.7.3.2" class="anchored" data-anchor-id="área-de-texto"><span class="header-section-number">4.7.3.2</span> Área de texto</h4>
+<p>Es una entrada que admite múltiples líneas de texto. A continuación cómo se agrega:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode html code-with-copy"><code class="sourceCode html"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">div</span><span class="dt">&gt;</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;</span><span class="kw">textarea</span><span class="ot"> rows</span><span class="op">=</span><span class="st">""</span><span class="ot"> cols</span><span class="op">=</span><span class="st">""</span><span class="dt">&gt;&lt;/</span><span class="kw">textarea</span><span class="dt">&gt;</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Al momento de refrescar el sitio se puede observar que el área de texto permite que el usuario la redimensione.</p>
+</section>
+<section id="atributos-requeridos" class="level4" data-number="4.7.3.3">
+<h4 data-number="4.7.3.3" class="anchored" data-anchor-id="atributos-requeridos"><span class="header-section-number">4.7.3.3</span> Atributos requeridos</h4>
+<p>Se puede indicar que un atributo es necesario que se llene. Por ejemplo, que sea obligatorio que el usuario indique su nombre y edad. Se consigue agregando el texo ‘required’ en los campos deseados.</p>
+<p>Por otro lado, se puede dejar el <em>checkbox</em> verificado por defecto. Enseguida se muestra el código completo:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode html code-with-copy"><code class="sourceCode html"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">form</span><span class="dt">&gt;</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">div</span><span class="dt">&gt;</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    Nombre: <span class="dt">&lt;</span><span class="kw">input</span><span class="ot"> type</span><span class="op">=</span><span class="st">"text"</span><span class="ot"> name</span><span class="op">=</span><span class="st">""</span><span class="ot"> value</span><span class="op">=</span><span class="st">""</span><span class="ot"> required </span><span class="dt">/&gt;</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">div</span><span class="dt">&gt;</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    Edad: <span class="dt">&lt;</span><span class="kw">input</span><span class="ot"> type</span><span class="op">=</span><span class="st">"number"</span><span class="ot"> name</span><span class="op">=</span><span class="st">""</span><span class="ot"> value</span><span class="op">=</span><span class="st">""</span><span class="ot"> required </span><span class="dt">/&gt;</span></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">div</span><span class="dt">&gt;</span></span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;</span><span class="kw">input</span><span class="ot"> type</span><span class="op">=</span><span class="st">"submit"</span><span class="ot"> name</span><span class="op">=</span><span class="st">""</span><span class="ot"> value</span><span class="op">=</span><span class="st">"Guardar"</span><span class="dt">/&gt;</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">div</span><span class="dt">&gt;</span></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;</span><span class="kw">input</span><span class="ot"> type</span><span class="op">=</span><span class="st">"checkbox"</span><span class="ot"> name</span><span class="op">=</span><span class="st">""</span><span class="ot"> value</span><span class="op">=</span><span class="st">""</span><span class="ot"> checked </span><span class="dt">/&gt;</span> ¿Está inscrito?</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>  Comentarios:</span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">div</span><span class="dt">&gt;</span></span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;</span><span class="kw">textarea</span><span class="ot"> rows</span><span class="op">=</span><span class="st">""</span><span class="ot"> cols</span><span class="op">=</span><span class="st">""</span><span class="dt">&gt;&lt;/</span><span class="kw">textarea</span><span class="dt">&gt;</span></span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">form</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="elemento-select" class="level4" data-number="4.7.3.4">
+<h4 data-number="4.7.3.4" class="anchored" data-anchor-id="elemento-select"><span class="header-section-number">4.7.3.4</span> Elemento <em>Select</em></h4>
+<p>Permite incluir un menú de opciones. Por ejemplo, para elegir un color (pero dejando al rojo como predeterminado):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode html code-with-copy"><code class="sourceCode html"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">div</span><span class="dt">&gt;</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    Color:</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;</span><span class="kw">select</span><span class="dt">&gt;</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&lt;</span><span class="kw">option</span><span class="ot"> selected</span><span class="dt">&gt;</span>Rojo<span class="dt">&lt;/</span><span class="kw">option</span><span class="dt">&gt;</span></span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&lt;</span><span class="kw">option</span><span class="dt">&gt;</span>Azul<span class="dt">&lt;/</span><span class="kw">option</span><span class="dt">&gt;</span></span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&lt;</span><span class="kw">option</span><span class="dt">&gt;</span>Verde<span class="dt">&lt;/</span><span class="kw">option</span><span class="dt">&gt;</span></span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;/</span><span class="kw">select</span><span class="dt">&gt;</span></span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Si se da el caso de requerir que el usuario seleccione más de una opción, puede realizarse como sigue:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode html code-with-copy"><code class="sourceCode html"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">div</span><span class="dt">&gt;</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>    Países:</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;</span><span class="kw">select</span><span class="ot"> multiple</span><span class="dt">&gt;</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&lt;</span><span class="kw">option</span><span class="ot"> selected</span><span class="dt">&gt;</span>México<span class="dt">&lt;/</span><span class="kw">option</span><span class="dt">&gt;</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&lt;</span><span class="kw">option</span><span class="dt">&gt;</span>Colombia<span class="dt">&lt;/</span><span class="kw">option</span><span class="dt">&gt;</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&lt;</span><span class="kw">option</span><span class="dt">&gt;</span>Brasil<span class="dt">&lt;/</span><span class="kw">option</span><span class="dt">&gt;</span></span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>      <span class="dt">&lt;</span><span class="kw">option</span><span class="dt">&gt;</span>Cuba<span class="dt">&lt;/</span><span class="kw">option</span><span class="dt">&gt;</span></span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">&lt;/</span><span class="kw">select</span><span class="dt">&gt;</span></span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+</section>
+</section>
+<section id="tablas" class="level2" data-number="4.8">
+<h2 data-number="4.8" class="anchored" data-anchor-id="tablas"><span class="header-section-number">4.8</span> Tablas</h2>
+
+
 </section>
 
 </main> <!-- /main -->
