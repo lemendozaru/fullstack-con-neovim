@@ -283,5 +283,82 @@
       "HTML",
       "<span class='chapter-number'>4</span>  <span class='chapter-title'>HTML: ¡Hola, mundo!</span>"
     ]
+  },
+  {
+    "objectID": "03-css/estilos.html",
+    "href": "03-css/estilos.html",
+    "title": "5  CSS",
+    "section": "",
+    "text": "5.1 Agregando hoja de estilos\nEn esta sección se verá como aplicar estilos a las páginas web mediante CSS. Con HTML se le dice al navegador qué mostrar y dónde. Con CSS personalizamos el cómo se muestra el contenido.\nEl estilo que se da a las páginas web puede indicarse en el propio documento HTML. Sin embargo, es buena práctica agregar un archivo externo que lo incluya.\nSe crea una nueva carpeta en la que incluimos un archivo llamado ‘index.html’ y se le agrega otro nombrado ‘style.css’ por convención. Dentro de este último archivo se va a definir el color de las letras que conforman el título del sitio y de su respectivo fondo. Para ello se agregan las líneas:\nSe guardan los cambios y se edita ahora ‘index.html’ con el contenido que sigue:\nAbra el archivo HTML y verifique que el cambio de colores se haya realizado. El siguiente paso es modificar el tamaño y color de fuente para los párrafos. Para ello se edita ‘style.css’:",
+    "crumbs": [
+      "CSS",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>CSS</span>"
+    ]
+  },
+  {
+    "objectID": "03-css/estilos.html#agregando-hoja-de-estilos",
+    "href": "03-css/estilos.html#agregando-hoja-de-estilos",
+    "title": "5  CSS",
+    "section": "",
+    "text": "h1{\n  color:red;\n  background-color: blue;\n}\n\n&lt;!DOCTYPE html&gt;\n&lt;html lang=\"es\"&gt;\n&lt;head&gt;\n  &lt;meta charset=\"UTF-8\"&gt;\n  &lt;meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"&gt;\n  &lt;meta name=\"description\" content=\"Esto es el contenido.\"&gt;\n  &lt;link rel=\"icon\" type=\"\" href=\"firefox-logo.svg\"&gt;\n  &lt;link rel=\"stylesheet\" href=\"style.css\"&gt;\n  &lt;title&gt;Página no tan tonota&lt;/title&gt;\n&lt;/head&gt;\n&lt;body&gt;\n&lt;h1&gt;Página tonota&lt;/h1&gt; \n&lt;p&gt;A continuación una imagen:&lt;/p&gt;\n\n&lt;img src=\"adio-tonotos.gif\" title=\"Adiós\"/&gt;\n\n&lt;p&gt;Por cierto, esta línea se va a &lt;br/&gt; quebrar. &lt;/p&gt;\n\n&lt;h2&gt;Cosas por hacer&lt;/h2&gt;\n\n&lt;ul&gt;\n  &lt;li&gt;Dormir&lt;/li&gt;\n  &lt;li&gt;Comer bien&lt;/li&gt;\n  &lt;li&gt;Aprender HTML&lt;/li&gt;\n&lt;/ul&gt;\n\n&lt;h2&gt;Cómo dibujar un gato&lt;/h2&gt;\n\n&lt;ol&gt;\n  &lt;li&gt;Tomar un papel&lt;/li&gt;\n  &lt;li&gt;Tomar un lápiz&lt;/li&gt;\n  &lt;li&gt;Dibujar el gato&lt;/li&gt;\n&lt;/ol&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n\np{\n  font-size: 15px;\n  color: darkred;\n}",
+    "crumbs": [
+      "CSS",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>CSS</span>"
+    ]
+  },
+  {
+    "objectID": "03-css/estilos.html#estilizando-con-ids",
+    "href": "03-css/estilos.html#estilizando-con-ids",
+    "title": "5  CSS",
+    "section": "5.2 Estilizando con IDs",
+    "text": "5.2 Estilizando con IDs\nEn el archivo ‘style.css’ se agregó estilo para el encabezado y el párrafo, usando sus etiquetas. Pero también se pueden agregar identificadores a elementos HTML por separado.\nLo primero a realizar es agregar un atributo ID al elemento. Por ejemplo, en ‘index.html’ al primer párrafo se le asigna id=\"primerparrafo\".\nLuego, se actualiza ‘style.css’ referenciando al ID mediante una almohadilla:\n#primerparrafo {\n  color:green;\n}\nDe igual manera, hay que actualizar el sitio para verificar los cambios.",
+    "crumbs": [
+      "CSS",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>CSS</span>"
+    ]
+  },
+  {
+    "objectID": "03-css/estilos.html#estilizando-con-clases",
+    "href": "03-css/estilos.html#estilizando-con-clases",
+    "title": "5  CSS",
+    "section": "5.3 Estilizando con clases",
+    "text": "5.3 Estilizando con clases\nLos identificadores deben ser únicos dentro del documento HTML. Eso los vuelve útiles, pero no cuando se desea aplicar el mismo estilo a varios elementos a la vez. Una buena alternativa es el uso de clases.\nEl primer paso para agregar clases es añadir el atributo class a los elementos que lo requieran. Por ejemplo, se aplicará este enfoque con las listas presentes en ‘index.html’.\n&lt;h2&gt;Cosas por hacer&lt;/h2&gt;\n\n&lt;ul&gt;\n  &lt;li class=\"facil\"&gt;Dormir&lt;/li&gt;\n  &lt;li class=\"normal\"&gt;Comer bien&lt;/li&gt;\n  &lt;li class=\"facil\"&gt;Aprender HTML&lt;/li&gt;\n&lt;/ul&gt;\n\n&lt;h2&gt;Cómo dibujar un gato&lt;/h2&gt;\n\n&lt;ol&gt;\n  &lt;li class=\"facil\"&gt;Tomar un papel&lt;/li&gt;\n  &lt;li class=\"facil\"&gt;Tomar un lápiz&lt;/li&gt;\n  &lt;li class=\"dificil\"&gt;Dibujar el gato&lt;/li&gt;\n&lt;/ol&gt;\nLuego, en ‘style.css’ se definen las clases por medio de un punto:\n.facil { \n  color: green;\n}\n\n.normal {\n  color: goldenrod;\n}\n\n.dificil {\n  color: red;\n}",
+    "crumbs": [
+      "CSS",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>CSS</span>"
+    ]
+  },
+  {
+    "objectID": "03-css/estilos.html#modelo-box",
+    "href": "03-css/estilos.html#modelo-box",
+    "title": "5  CSS",
+    "section": "5.4 Modelo Box",
+    "text": "5.4 Modelo Box\nEs un concepto de capa muy importante en CSS. Para mostrar las bases de este modelo, se creará un nuevo archivo que se llamará ‘boxmodel.html’ con la estructura básica y un texto corto dentro de etiquetas &lt;div&gt;. A dicho texto se le agrega un ID “box” en su etiqueta &lt;div&gt;.\n&lt;!DOCTYPE html&gt;\n&lt;html lang=\"es&gt;\n&lt;head&gt;\n  &lt;meta charset=\"UTF-8\"&gt;\n  &lt;meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"&gt;\n  &lt;meta name=\"description\" content=\"\"&gt;\n  &lt;title&gt;&lt;/title&gt;\n  &lt;link rel=\"stylesheet\" href=\"style.css\"&gt;\n&lt;/head&gt;\n&lt;body&gt;\n  &lt;div id=\"box\"&gt;\n    ¡Hola, Caja!\n  &lt;/div&gt;\n&lt;/body&gt;\n&lt;/html&gt;\nLuego, en el archivo CSS se edita el color de fondo del ID:\n#box {\n  background-color: yellow;\n}\n\n5.4.1 Cambiando altura de la caja\nSe realiza en el css con los atributos width y height:\n#box {\n  background-color: yellow;\n  width: 200px;\n  height: 100px;\n}\n\n\n5.4.2 Agregando bordes\nEs un estilo CSS llamado tal cual. Por ejemplo, se da al mismo elemento &lt;div&gt; un borde sólido con una anchura de 2 píxeles. Refresque el sitio y vea el cambio.\n  border: 2px solid black;\n\n\n5.4.3 Márgenes\nSi se desea separar el texto de la esquina del navegador, hay dos opciones: primera, padding, la cual separa el texto de la caja, pero internamente. Y la segunda es margin, la cual separa la caja de la esquina.\nAgregue la siguiente línea y observe el cambio:\n  padding: 20px;\nAhora agregue la siguiente y note la diferencia:\n  margin: 20px;\nDarle un solo valor a padding hace que este se aplique a todos los lados de la caja. Se le puede dar hasta cuatro valores, tomándolos en sentido horario (arriba, derecha, abajo, izquierda).",
+    "crumbs": [
+      "CSS",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>CSS</span>"
+    ]
+  },
+  {
+    "objectID": "03-css/estilos.html#alineación",
+    "href": "03-css/estilos.html#alineación",
+    "title": "5  CSS",
+    "section": "5.5 Alineación",
+    "text": "5.5 Alineación\nSe sigue trabajando con elementos &lt;div&gt;, los cuales pueden ser alineados mediante css.\nTome el ID “box” y agregue la línea:\n  text-align: center;\nY el texto debe alinearse al centro de la caja.\nEl proceso es un poco diferente para la vertical, ya que requiere de dos pasos, primero: alinear el texto en medio de la caja y segundo: decirle al navegador cuánto mide la caja. Agregue las dos líneas al final del código en #box:\n  vertical-align: middle;\n  line-height: 100px;\nAl final, el fragmento de código para la ID #box se queda como se muestra:\n#box {\n  background-color: yellow;\n  width: 200px;\n  height: 100px;\n  padding: 20px;\n  border: 2px solid black;\n  margin: 20px;\n  text-align: center;\n  vertical-align: middle;\n  line-height: 100px;\n}",
+    "crumbs": [
+      "CSS",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>CSS</span>"
+    ]
+  },
+  {
+    "objectID": "03-css/estilos.html#tipografía",
+    "href": "03-css/estilos.html#tipografía",
+    "title": "5  CSS",
+    "section": "5.6 Tipografía",
+    "text": "5.6 Tipografía\n\n5.6.1 Tamaño de fuente\nCree dos nuevos archivos llamados ‘fonts.html’ y otro ‘style2.css’, respectivamente. En el primero se agrega la estructura básica html con un único enunciado en el cuerpo.\n&lt;body&gt;\n  &lt;p&gt;\n    Este enunciado contiene letras cambiantes.\n  &lt;/p&gt;\n&lt;/body&gt;\nEn el archivo css se agrega un estilo al cuerpo:\nbody {\n  font-size: 20px;\n}\n\n\n5.6.2 Tamaño relativo\nConsiste en hacer que un elemento pueda tener un tamaño diferente pero relativo a su elemento padre. Por ejemplo, haga que un párrafo tenga dos veces el tamaño del body (20px):\np {\n  font-size: 2em;\n}\nTambién puede hacer que el tamaño sea relativo a la raíz y no al cuerpo. La raíz en este caso es el elemento &lt;html&gt;, por lo que la fuente tendrá el tamaño relativo a la raíz siempre y cuando esté definido. En caso contrario, se basa en el valor predeterminado que tenga el navegador.\np {\n  font-size: 2rem;\n}\n\n\n5.6.3 Familia de fuente\nSe agrega la línea al css:\n  font-family: Arial, Courier;\n\n\n5.6.4 Estilo de fuente\nEsto se realiza “apuntando” a una palabra. En este caso, se hará con la palabra ‘contiene’. En el html se hace el cambio:\n&lt;body&gt;\n  &lt;p&gt;\n    Este &lt;span class=\"keypoint\"&gt;enunciado&lt;/span&gt; contiene letras cambiantes.\n  &lt;/p&gt;\n&lt;/body&gt;\nLuego se edita el css seleccionando la clase keypoint:\n.keypoint {\n  font-style: italic;\n}\nSe puede agregar peso y decoración a la fuente, solo incluyendo líneas como las siguientes:\n.keypoint {\n  font-style: italic;\n  font-weight: bold;\n  text-decoration: underline;\n}",
+    "crumbs": [
+      "CSS",
+      "<span class='chapter-number'>5</span>  <span class='chapter-title'>CSS</span>"
+    ]
   }
 ]
