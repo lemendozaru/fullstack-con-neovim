@@ -1,0 +1,188 @@
+# Introducción a Javascript
+
+Se comienza con el clásico 'Hola mundo'. Cree un archivo en una carpeta vacía y nómbrelo 'index.html'. Dentro escriba las siguientes líneas:
+
+```html
+<script>
+  alert('¡Hola, Mundo!')
+</script>
+```
+
+Abra el archivo con su navegador. Debe aparecer un mensaje. Dé en *Aceptar*.
+
+## Variables
+
+### Tipos de datos
+
+En Javascript se utilizan comúnmente los siguientes:
+
+| Tipo | Descripción |
+|---|---|
+| Undefined | Variable sin valor asignado. |
+| Boolean | Representa valores lógicos (`true` o `false`) |
+| Number | Representa cualquier número, incluyendo enteros, decimales y negativos. |
+| String | Representa datos de texto, los cuales son cualquier valor entrecomillado. |
+
+Javascript es un lenguaje dinámico en cuanto a tipos, lo que significa que las Variables pueden ser asignados a un tipo y cambiar a otro en cualquier momento.
+
+Cree una carpeta en el sitio en el que ya se encuentra. Llámela 'aritmetica'. Dentro de ella genera otro 'index.html' y un tipo de archivo nuevo: un 'script.js'.
+
+En 'index.html' solo escriba las etiquetas `<script>` y `</script>`, tal como se muestra:
+
+```html
+<script src="script.js"></script>
+```
+
+En 'script.js' irán las siguientes operaciones que muestran los tipos de operadores que se pueden usar en Javascript:
+
+```js
+// Suma
+let a = 1 + 1;
+console.log(a);
+
+let b = 10;
+let c = a + b;
+console.log(c);
+
+// b = b + 1
+b += 1;
+console.log(b);
+```
+
+Para poder ver los resultados, debe abrir el archivo en su navegador y presionar {{<kbd F12>}} en el caso de **Firefox** para acceder al inspector o modo desarrollador. Cambie a la pestaña *Consola* y podrá ver los valores resultantes.
+
+Agregando más operaciones al archivo:
+
+```js
+// Resta
+let x = 10 - 5;
+console.log(x);
+
+let y = b + x;
+console.log(y);
+
+x = x - 1;
+// x -= 1;
+console.log(x);
+
+// Multiplicación
+let precioUnitario = 2;
+let unidades = 10;
+let total = precioUnitario * unidades;
+console.log(total);
+
+// División
+let n = 10;
+let resultado = n / 2;
+console.log(resultado);
+
+// Módulo
+let r = 5 % 2;
+console.log(r);
+```
+
+## Condicionales
+
+Se sigue la misma dinámica de crear una carpeta con sus respectivos 'index.html' y 'script.js'. 
+
+### Sentencia `if`
+
+Una sentencia `if` en Javascript consiste en tres partes:
+
+1. La palabra clave `if` que es el inicio de la sentencia. Es obligatoria y solo puede haber una dentro de un bloque condicional.
+2. Paréntesis conteniendo la sentencia condicional. Es una expresión que se evalúa como cierta o falsa.
+3. Lo que pasa si la sentencia es cierta.
+
+### Sentencia `else if`
+
+Agrega una segunda verificación condicional en el caso que el `if` resulte falso. Puede haber tantos `else if` como sean necesarios. Tan pronto como un `if` o un `else if` sea evaluado como cierto, las sentencias subsecuentes ya no son evaluadas.
+
+### Sentencia `else`
+
+Es opcional y se ejecuta cuando todos los `if` y `else if` resultan falsos. Solo puede haber un `else` en un bloque y siempre debe suceder a un `if`.
+
+### Ejemplo
+
+Considere la lógica en un juego sobre pilotear una nave. Está rodeada por asteroides a los lados, quedando solo una bifurcación hacia delante. Si toma el carril izquierdo, se dirige a un planeta rojo. Si toma el carril derecho, irá a un planeta púrpura. Si da media vuelta podra regresar a casa. Si no toma ninguna decisión, chocará.
+
+
+```js
+let direccion = 'diagonal';
+
+if (direccion == 'izquierda') {
+  console.log('planeta rojo');
+}
+
+else if (direccion == 'derecha') {
+  console.log('planeta púrpura');
+}
+
+else if (direccion == 'atrás') {
+  console.log('regresa a casa');
+}
+
+else {
+  console.log('nave choca');
+}
+
+```
+## Operadores de comparación
+
+Comparan sus operandos y devuelve un valor booleano basado en si la comparación resulta en cierta o falsa. Los operadores comunes son:
+
+| Operador | Descripción |
+|---|---|
+| `==` | Igualdad |
+| `!=` | Desigualdad |
+| `>` | Mayor qué |
+| `>=` | Mayor o igual qué |
+| `<` | Menor qué |
+| `<=` | Menor o igual qué |
+
+### Ejercicio
+
+Determinar si un cliente tiene suficiente dinero para comprar un objeto. Si lo tiene, se le vende el artículo y se actualiza la cantidad de dinero, indicándola en consola.
+
+## Lógica booleana
+
+En esta sección se abordarán los operadores booleanos **AND**(`&&`), **OR** (`||`) y **NOT** (`!`). 
+
+### Ejemplo
+
+Se tiene que determinar si una nave espacial puede llegar a un planeta antes de quedarse sin combustible. Enseguida se indican los datos conocidos:
+
+| Condición | Lo que se sabe |
+|---|---|
+| Distancia > 200 | Demasiado lejos |
+| Distancia entre 100 y 200 | Necesita al menos 100 unidades de combustible |
+| Distancia < 100 | Necesita al menos 25 unidades de combustible |
+| Motor dañado | No llegará sin importar las condiciones |
+
+El código para saber si se podrá llegar se muestra enseguida:
+
+```js
+let distancia = 200;
+let combustible = 100;
+let distanciaCondicion = distancia <= 200 && distancia >= 100;
+let motorAveriado = false;
+
+// Primera evaluación
+if (motorAveriado || distancia > 200) {
+  console.log('No se podrá llegar');
+}
+
+// Segunda evaluación
+else if (distanciaCondicion && combustible >= 100) {
+  console.log('Se podrá llegar');
+}
+
+// Tercera evaluación
+else if (distancia < 100 && combustible >= 25) {
+  console.log('Se podrá llegar');
+}
+```
+
+## Funciones
+
+
+

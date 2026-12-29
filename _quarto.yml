@@ -17,6 +17,9 @@ book:
   - part: "CSS"
     chapters:
       - 03-css/estilos.qmd
+  - part: "Introducción a Javascript"
+    chapters:
+      - 04-javascript/intro-javascript.qmd
 
 lang: es
 
