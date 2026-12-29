@@ -360,5 +360,71 @@
       "CSS",
       "<span class='chapter-number'>5</span>  <span class='chapter-title'>CSS</span>"
     ]
+  },
+  {
+    "objectID": "04-javascript/intro-javascript.html",
+    "href": "04-javascript/intro-javascript.html",
+    "title": "6  Introducción a Javascript",
+    "section": "",
+    "text": "6.1 Variables\nSe comienza con el clásico ‘Hola mundo’. Cree un archivo en una carpeta vacía y nómbrelo ‘index.html’. Dentro escriba las siguientes líneas:\nAbra el archivo con su navegador. Debe aparecer un mensaje. Dé en Aceptar.",
+    "crumbs": [
+      "Introducción a Javascript",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Introducción a Javascript</span>"
+    ]
+  },
+  {
+    "objectID": "04-javascript/intro-javascript.html#variables",
+    "href": "04-javascript/intro-javascript.html#variables",
+    "title": "6  Introducción a Javascript",
+    "section": "",
+    "text": "6.1.1 Tipos de datos\nEn Javascript se utilizan comúnmente los siguientes:\n\n\n\n\n\n\n\nTipo\nDescripción\n\n\n\n\nUndefined\nVariable sin valor asignado.\n\n\nBoolean\nRepresenta valores lógicos (true o false)\n\n\nNumber\nRepresenta cualquier número, incluyendo enteros, decimales y negativos.\n\n\nString\nRepresenta datos de texto, los cuales son cualquier valor entrecomillado.\n\n\n\nJavascript es un lenguaje dinámico en cuanto a tipos, lo que significa que las Variables pueden ser asignados a un tipo y cambiar a otro en cualquier momento.\nCree una carpeta en el sitio en el que ya se encuentra. Llámela ‘aritmetica’. Dentro de ella genera otro ‘index.html’ y un tipo de archivo nuevo: un ‘script.js’.\nEn ‘index.html’ solo escriba las etiquetas &lt;script&gt; y &lt;/script&gt;, tal como se muestra:\n&lt;script src=\"script.js\"&gt;&lt;/script&gt;\nEn ‘script.js’ irán las siguientes operaciones que muestran los tipos de operadores que se pueden usar en Javascript:\n// Suma\nlet a = 1 + 1;\nconsole.log(a);\n\nlet b = 10;\nlet c = a + b;\nconsole.log(c);\n\n// b = b + 1\nb += 1;\nconsole.log(b);\nPara poder ver los resultados, debe abrir el archivo en su navegador y presionar F12F12 en el caso de Firefox para acceder al inspector o modo desarrollador. Cambie a la pestaña Consola y podrá ver los valores resultantes.\nAgregando más operaciones al archivo:\n// Resta\nlet x = 10 - 5;\nconsole.log(x);\n\nlet y = b + x;\nconsole.log(y);\n\nx = x - 1;\n// x -= 1;\nconsole.log(x);\n\n// Multiplicación\nlet precioUnitario = 2;\nlet unidades = 10;\nlet total = precioUnitario * unidades;\nconsole.log(total);\n\n// División\nlet n = 10;\nlet resultado = n / 2;\nconsole.log(resultado);\n\n// Módulo\nlet r = 5 % 2;\nconsole.log(r);",
+    "crumbs": [
+      "Introducción a Javascript",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Introducción a Javascript</span>"
+    ]
+  },
+  {
+    "objectID": "04-javascript/intro-javascript.html#condicionales",
+    "href": "04-javascript/intro-javascript.html#condicionales",
+    "title": "6  Introducción a Javascript",
+    "section": "6.2 Condicionales",
+    "text": "6.2 Condicionales\nSe sigue la misma dinámica de crear una carpeta con sus respectivos ‘index.html’ y ‘script.js’.\n\n6.2.1 Sentencia if\nUna sentencia if en Javascript consiste en tres partes:\n\nLa palabra clave if que es el inicio de la sentencia. Es obligatoria y solo puede haber una dentro de un bloque condicional.\nParéntesis conteniendo la sentencia condicional. Es una expresión que se evalúa como cierta o falsa.\nLo que pasa si la sentencia es cierta.\n\n\n\n6.2.2 Sentencia else if\nAgrega una segunda verificación condicional en el caso que el if resulte falso. Puede haber tantos else if como sean necesarios. Tan pronto como un if o un else if sea evaluado como cierto, las sentencias subsecuentes ya no son evaluadas.\n\n\n6.2.3 Sentencia else\nEs opcional y se ejecuta cuando todos los if y else if resultan falsos. Solo puede haber un else en un bloque y siempre debe suceder a un if.\n\n\n6.2.4 Ejemplo\nConsidere la lógica en un juego sobre pilotear una nave. Está rodeada por asteroides a los lados, quedando solo una bifurcación hacia delante. Si toma el carril izquierdo, se dirige a un planeta rojo. Si toma el carril derecho, irá a un planeta púrpura. Si da media vuelta podra regresar a casa. Si no toma ninguna decisión, chocará.\nlet direccion = 'diagonal';\n\nif (direccion == 'izquierda') {\n  console.log('planeta rojo');\n}\n\nelse if (direccion == 'derecha') {\n  console.log('planeta púrpura');\n}\n\nelse if (direccion == 'atrás') {\n  console.log('regresa a casa');\n}\n\nelse {\n  console.log('nave choca');\n}",
+    "crumbs": [
+      "Introducción a Javascript",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Introducción a Javascript</span>"
+    ]
+  },
+  {
+    "objectID": "04-javascript/intro-javascript.html#operadores-de-comparación",
+    "href": "04-javascript/intro-javascript.html#operadores-de-comparación",
+    "title": "6  Introducción a Javascript",
+    "section": "6.3 Operadores de comparación",
+    "text": "6.3 Operadores de comparación\nComparan sus operandos y devuelve un valor booleano basado en si la comparación resulta en cierta o falsa. Los operadores comunes son:\n\n\n\nOperador\nDescripción\n\n\n\n\n==\nIgualdad\n\n\n!=\nDesigualdad\n\n\n&gt;\nMayor qué\n\n\n&gt;=\nMayor o igual qué\n\n\n&lt;\nMenor qué\n\n\n&lt;=\nMenor o igual qué\n\n\n\n\n6.3.1 Ejercicio\nDeterminar si un cliente tiene suficiente dinero para comprar un objeto. Si lo tiene, se le vende el artículo y se actualiza la cantidad de dinero, indicándola en consola.",
+    "crumbs": [
+      "Introducción a Javascript",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Introducción a Javascript</span>"
+    ]
+  },
+  {
+    "objectID": "04-javascript/intro-javascript.html#lógica-booleana",
+    "href": "04-javascript/intro-javascript.html#lógica-booleana",
+    "title": "6  Introducción a Javascript",
+    "section": "6.4 Lógica booleana",
+    "text": "6.4 Lógica booleana\nEn esta sección se abordarán los operadores booleanos AND(&&), OR (||) y NOT (!).\n\n6.4.1 Ejemplo\nSe tiene que determinar si una nave espacial puede llegar a un planeta antes de quedarse sin combustible. Enseguida se indican los datos conocidos:\n\n\n\n\n\n\n\nCondición\nLo que se sabe\n\n\n\n\nDistancia &gt; 200\nDemasiado lejos\n\n\nDistancia entre 100 y 200\nNecesita al menos 100 unidades de combustible\n\n\nDistancia &lt; 100\nNecesita al menos 25 unidades de combustible\n\n\nMotor dañado\nNo llegará sin importar las condiciones\n\n\n\nEl código para saber si se podrá llegar se muestra enseguida:\nlet distancia = 200;\nlet combustible = 100;\nlet distanciaCondicion = distancia &lt;= 200 && distancia &gt;= 100;\nlet motorAveriado = false;\n\n// Primera evaluación\nif (motorAveriado || distancia &gt; 200) {\n  console.log('No se podrá llegar');\n}\n\n// Segunda evaluación\nelse if (distanciaCondicion && combustible &gt;= 100) {\n  console.log('Se podrá llegar');\n}\n\n// Tercera evaluación\nelse if (distancia &lt; 100 && combustible &gt;= 25) {\n  console.log('Se podrá llegar');\n}",
+    "crumbs": [
+      "Introducción a Javascript",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Introducción a Javascript</span>"
+    ]
+  },
+  {
+    "objectID": "04-javascript/intro-javascript.html#funciones",
+    "href": "04-javascript/intro-javascript.html#funciones",
+    "title": "6  Introducción a Javascript",
+    "section": "6.5 Funciones",
+    "text": "6.5 Funciones",
+    "crumbs": [
+      "Introducción a Javascript",
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Introducción a Javascript</span>"
+    ]
   }
 ]
